@@ -28,26 +28,27 @@ An intelligent Chrome Side Panel RSS reader built with Plasmo. It features deep 
 
 Get started with RSS AI Reader in just three simple steps:
 
-### Step 1: Configure Your AI Model (BYOK)
-1. Click the **`Gear`** (Settings) icon in the top-right corner of the sidebar.
-2. In the **`AI API Configuration`** section:
-   - Enter your LLM API endpoint URL (e.g., DeepSeek: `https://api.deepseek.com/v1`, or compatible custom URLs).
-   - Enter your personal `API Key`.
-   - Click **`Fetch Models`** to automatically retrieve all models available under your Key.
-   - Select your preferred model from the dropdown.
-3. Click the **`Save Config`** button in the top-right corner.
+### Step 1: Configure Your AI API Connection
+1. Click the **`Gear`** (Settings) icon in the top-right corner of the sidebar to open the Settings panel.
+2. In the **`AI API Configuration`** section, fill in the following:
+   - In the **`API Endpoint Url`** field, enter your LLM base address (e.g., DeepSeek official API: `https://api.deepseek.com/v1`).
+   - In the **`API Key`** field, paste your secret key.
+   - We highly recommend clicking the **`Test Connection`** button to verify the connection status.
+   - Once connected, click **`Fetch Models`**. The extension will automatically retrieve all models available under your Key.
+   - Select your desired active model from the **`Currently Selected Model`** dropdown.
+3. Click the **`Save Config`** button in the top-right corner of the Settings header to apply changes.
 
 ### Step 2: Subscribe to RSS Feeds
-1. Navigate to the **`Feeds`** tab on the main screen.
-2. Click the **`Subscribe Feed`** button:
-   - **Single Feed**: Enter your target RSS URL (e.g., `https://36kr.com/feed`) and click "Subscribe".
-   - **Bulk Import**: Click **`Import OPML`** to upload your `.opml` subscription file from another RSS reader.
-3. Return to the main list and click **`Refresh All`** to fetch latest articles.
+1. Click on the **`Feeds`** tab in the main sidebar header.
+2. Click **`Subscribe Feed`** to expand the feed subscription panel:
+   - **Single Feed**: Paste your target RSS feed URL (e.g., `https://36kr.com/feed`) into the **`Feed URL`** field, and click **`Subscribe`**.
+   - **Bulk Import**: Expand the **`Import OPML`** section, click **`Import OPML File`**, and select your `.opml` backup file to import all feeds at once.
+3. Return to the main list (click **`Unread`** or **`All`**), and click the **`Refresh All`** button to load the latest articles.
 
-### Step 3: Immersive Reading & AI Interaction
-1. **Clean Reading View**: Click on any article card. The extension extracts clean article body using Readability, hiding sidebar elements and ads.
-2. **One-Click Quick Actions**: Use the AI command shortcut buttons (e.g., Summarize, Outline, Explain, Translate) on top of the article body to get instant AI summaries.
-3. **Contextual Chat**: Click on the **`AI Copilot`** tab. You can ask any question about the current article (e.g., "What are the core arguments mentioned here?"). The AI will formulate answers based strictly on the article body context.
+### Step 3: Immersive Reading & AI Copilot Chat
+1. **Clean Reading View**: Click on any article card. The extension extracts clean article body using Readability, filtering out webpage advertisements and sidebars.
+2. **One-Click Quick Actions**: On top of the article body, you will find built-in quick action shortcut buttons (**`Summarize`**, **`Outline`**, **`Explain`**, **`Translate`**). Click any of them to immediately generate an **`AI Summary`** and **`AI Comment`** above the text. (You can customize and reorder these actions under **`Quick Action Configuration`** in settings).
+3. **Contextual Chat**: Toggle the view mode button in the header from **`Reader`** to **`AI Copilot`**. You can enter questions directly in the chat box to ask about any detail of the current article (e.g., "What are the core arguments mentioned here?"). The AI Copilot will answer accurately based on the context of the extracted article body.
 
 ## Feedback and Support
 
