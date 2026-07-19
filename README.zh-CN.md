@@ -6,50 +6,48 @@ RSS AI Reader 是一款基于 **Plasmo** & **React 19** 框架构建的智能 Ch
 
 ---
 
-## 核心特性 & 深度技术亮点
+## 核心特性 & 深度技术亮点 (3x3 矩阵)
 
 ### ⚡ 1. 8步智能网页正文提取管线 (Page Extraction Engine)
 针对现代动态单页应用 (SPA) 复杂的 DOM 结构，开发了专门的 **8 步正文提取管线**（在侧栏处于“对话”模块时自动对当前活动网页触发）：
 - 结合 **DOM 稳定度检测 (Quiescence)**，确保懒加载及 JavaScript 动态脚本加载完毕。
 - 内置 **Mozilla Readability** 与 **CETD (文本密度评分算法)**，构建 3 层动态降级兜底方案。
-- 支持最大 5MB DOM 树解析安全拦截，提取无广告、零干扰的高保真 Markdown 正文作为 AI 的知识上下文。
+- 支持最大 5MB DOM 树解析安全拦截，一键生成无广告、零干扰的高保真 Markdown 正文。
 
-### 🧠 2. 比例自适应 Token 预算 & 多模式 RAG (Context Mode)
-搭载自研的 **Token 比例按需缩放算法**，根据当前使用的模型上下文窗口大小（如 DeepSeek V4 的 1M tokens），自动适配大模型调用的最佳上下文模式：
-- **全文模式 (Full Context)**：当文本量未超出窗口预算时，完整带入高精度正文。
-- **BM25 检索模式 (Retrieved Chunks)**：利用 **Okapi BM25** 算法在本地对正文进行分段向量切片，仅检索与当前问题最相关的段落。
-- **大纲模式 (Outline Mode)**：自适应降级为章节目录骨架，保证大模型始终拥有核心脉络。
-- **纯聊天模式 (None Mode)**：提供纯粹的自由会话。
+### 🧠 2. 比例自适应 Token 预算 & 自适应纯聊天 (Token Budget & Pure Chat)
+搭载自研的 **Token 比例按需缩放算法**，并支持自动与手动的双轨纯聊天模式：
+- **RAG 模式自适应**：根据模型上下文窗口（如 DeepSeek V4 的 1M tokens），自动在“全文发送、段落 BM25 检索、大纲提炼”中缩放。
+- **自适应纯聊天**：当浏览非 HTTP 网页（如新建标签页、`chrome://` 页面）时，侧栏会自动智能切入 **“纯聊天模式”**。用户也可以随时手动将上下文模式（Context Mode）设置为“无”，充当干净的随身 AI 助理。
 
-### 💬 3. 自动与手动双轨“纯聊天模式” (Pure Chat Mode)
-除了针对网页的深度阅读，插件还内置了灵活的**纯聊天模式**：
-- **智能自适应**：当用户浏览非 HTTP 网页（如 `about:blank`、新建标签页、`chrome://` 系统设置页等）时，侧栏检测到无法注入内容脚本，会自动智能切入 **“纯聊天模式”**。
-- **手动随身助手**：在普通的网页会话中，用户也随时可以手动将上下文模式（Context Mode）设置为“无”，从而绕过网页杂音，直接把侧栏当作你常驻的 AI 编程/写作随身小助理。
-
-### 🔍 4. 划词选区与 DOM 角色智能感知 (Selection Awareness)
-Content Script 实时监听宿主网页的鼠标划词与选区变更，实现精准的**划词快捷对话**：
+### 🔍 3. 划词快捷对话与 DOM 角色感应 (Highlight Q&A & Role Awareness)
+Content Script 实时监听宿主网页的鼠标划词与选区变更，实现精准、零复制的**划词快捷对话**：
 - 内置高频防抖逻辑，智能判定选区节点在 DOM 树中的角色（是 **CODE 代码块**、**HEADING 标题** 还是 **TEXT 常规文本**）。
-- 侧栏输入框上方会实时亮起划词气泡，用户只需一键点击，选区内容便会无缝作为 Prompt 附加上下文送入对话中，省去“复制 - 切换侧栏 - 粘贴”的繁琐步骤。
+- 侧栏输入框上方实时浮现划词气泡，用户一键点击，选区内容便会直接作为 Prompt 附加上下文送入对话中。
 
-### 📊 5. Mermaid 流程图智能纠错与全屏渲染
+### 📊 4. Mermaid 流程图智能纠错与全屏渲染 (Mermaid Auto-Fix & View)
 支持大模型在侧边栏中直接流式输出 Mermaid 结构图表（流程图、时序图、甘特图等）：
 - 内置 **Mermaid 语法自动纠错流**——基于 `chrome.storage.local` 后台静默监听机制。当侧栏渲染检测到编译语法错误时，静默抓取错误信息并自动重试调用 AI 进行语法自愈纠错。
 - 支持一键跳转独立标签页，开启高保真、可自适应缩放的全屏 Mermaid Diagram 深度阅读。
 
-### 🔄 6. 后台 Port 流式通信中转 (Port-Based SW Streaming)
+### 🔄 5. 后台 Port 流式通信中转 (Port-Based SW Streaming)
 所有的大模型接口调用统一在 **Service Worker (SW) 后台进程** 中执行，彻底避开前端跨域 CORS 拦截：
 - 采用 **chrome.runtime.Port 长连接协议**，将大模型的 incremental token 增量流式推送给前端。
 - 完美解析并拆分 **DeepSeek 思维链 (reasoning/thinking tokens)** 渲染，并能够实时流式呈现 AI 调用工具（Tool Calling，如 `search_page`, `get_section_by_heading`）的执行轨迹。
 - 内置 Keepalive 心跳机制，防止 Service Worker 在处理超长 Reasoning/Thinking 耗时阶段被浏览器静默休眠。
 
-### 🌐 7. 异步后台 AI 标题翻译 (Async Title Translation)
+### 🧭 6. SPA 动态路由追踪与窗口隔离 (SPA Route Hijacking & Window Guard)
+克服了常规浏览器插件在单页应用页面内切换导航时数据无法刷新或失效的痛点：
+- 通过 Monkey-patch 劫持 HTML5 `history.pushState` 与 `history.replaceState` 接口并监听 `popstate`，实现无感知的前端路由切换自动、静默重新提取正文。
+- 配合多窗口隔离机制（`hostWindowIdRef`）防止多浏览器窗口间的数据污染。
+
+### 🌐 7. AI 异步后台标题翻译 (Async Title Translation)
 如果你订阅了大量英文技术博客（如 Substack、Medium 等）：
 - 后台 Service Worker 能够以异步任务队列形式，静默、平滑地将非中文标题自动翻译为更符合中文阅读习惯的优雅译文，无需阻塞你的前台阅读或刷新，极大降低海外资讯吸纳的认知负荷。
 
 ### 📂 8. OPML 标准无损互迁 (Feedsmith Engine)
 集成现代高性能 `feedsmith` 引擎，解析 OPML 1.0/2.0 标准订阅备份。解析效率相较于传统的、处于停滞状态的 `rss-parser` 提升 **4-5 倍**，支持与 Feedly、Inoreader、NetNewsWire等传统阅读器无损迁移。
 
-### 🔒 9. 本地优先与 IndexedDB 强力隐私保障
+### 🔒 9. 本地优先与 IndexedDB 强力隐私保障 (Privacy-First Offline Storage)
 - 本插件不设任何云端服务器，无需注册账户，全离线运行。
 - 基于 Promise 包装的高速本地 **IndexedDB** 数据库（通过 `idb` 库封装），在本地安全存储你的订阅源、阅读历史（已读/未读）、AI API 密钥和所有会话上下文，隐私权 100% 掌握在你自己手中。
 
