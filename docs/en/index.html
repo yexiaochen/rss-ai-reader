@@ -26,10 +26,10 @@
 
   <main>
     <section class="hero">
-      <span class="promo-badge">Free Promotion</span>
+      <span class="promo-badge">Open Source Docs & Community</span>
       <h1>Intelligent Chrome Sidebar <br><span>RSS Reader & AI Copilot</span></h1>
       <p class="hero-desc">
-        Aggregate subscription feeds right in your browser sidebar. Extract clean article body with one click, run custom AI commands, and chat contextually with your pages.
+        Aggregate subscription feeds right in your browser sidebar. Powered by an 8-step webpage extraction pipeline, adaptive pure chatting, zero-copy highlight Q&A, and self-healing Mermaid diagrams.
       </p>
       <div class="cta-buttons">
         <a href="https://github.com/yexiaochen/rss-ai-reader/releases" class="btn btn-primary">
@@ -44,43 +44,61 @@
     </section>
 
     <section>
-      <h2 class="section-title">Key Highlights</h2>
+      <h2 class="section-title">Key Engineering Highlights</h2>
       <div class="features-grid">
         <div class="feature-card">
-          <div class="icon-wrapper">📱</div>
-          <h3>Smart Sidebar Layout</h3>
-          <p>Split-pane layout lets you read feeds on one side and communicate with the **AI Copilot** on the other side. Supports streaming responses.</p>
-        </div>
-
-        <div class="feature-card">
           <div class="icon-wrapper">⚡</div>
-          <h3>Body Extraction & AI Comments</h3>
-          <p>Extracts clean article body using Mozilla Readability. Automatically generates structured **AI Summary** and **AI Comment** free of ads.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="icon-wrapper">⚙️</div>
-          <h3>Custom Quick Actions</h3>
-          <p>Highly customizable **Quick Action Configuration** (e.g. Summarize, Outline, Explain, Translate). Trigger actions instantly with one click.</p>
+          <h3>8-Step Page Extraction Engine</h3>
+          <p>Combines Mozilla Readability with a CETD (Text Density) engine. Featuring stable DOM quiescence wait and a robust 3-way strategy fallback (Readability → CETD → Fullbody Fallback), it extracts ad-free Markdown from complex SPA pages (up to 5MB) in milliseconds.</p>
         </div>
 
         <div class="feature-card">
           <div class="icon-wrapper">🧠</div>
-          <h3>Custom LLM Connection</h3>
-          <p>Set custom **API Endpoint Url** and **API Key**. Easily run **Test Connection** and **Fetch Models** to list all available models.</p>
+          <h3>Multi-Mode RAG & Adaptive Pure Chat</h3>
+          <p>Built-in proportional token allocation and budget scaling. Dynamically evaluates target model context windows and automatically switches between Full-context, Segment-level BM25 Retrieve, Summarized Outline, or <b>Pure Chat Mode</b>. Auto-activates pure free chat on blank tabs or system pages, bypassing web noise.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">📊</div>
+          <h3>Mermaid Auto-Fix & Fullscreen Zoom</h3>
+          <p>Allows AI to output gorgeous Mermaid flowcharts directly in chat. Features a background self-healing parser (using a local storage event listener) that intercepts syntax/render errors, requests the AI to auto-fix the syntax on-the-fly, and renders it in a full-screen zoomable browser tab.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">🔍</div>
+          <h3>Highlight Q&A & Role Awareness</h3>
+          <p>Content script debounces and tracks selection changes, with intelligent node role detection (recognizing whether you highlighted a CODE block, HEADING, or TEXT block). Let AI instantly inherit highlighted context for zero-copy, zero-typing deep dives.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">🔄</div>
+          <h3>Port-Based Streaming Communication</h3>
+          <p>AI completions execute strictly in the Service Worker to bypass CORS limits. Long-lived Port connections stream incremental deltas, DeepSeek thinking processes (reasoning tokens), and active tool calls directly to the Side Panel, with active keepalives to prevent SW sleep.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">🌐</div>
+          <h3>Background Feed Title Translation</h3>
+          <p>When subscribing to global English newsletters or Substacks, a Service Worker async background queue automatically translates feed titles into natural Chinese. No manual translation required—absorb international info seamlessly.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">📂</div>
+          <h3>Standard OPML Integration</h3>
+          <p>Powered by the modern, high-speed `feedsmith` parser (delivering 4-5x faster parsing benchmarks than unmaintained rss-parser). Seamlessly import or backup OPML 1.0/2.0 standard subscription lists from Feedly, NetNewsWire, or Inoreader.</p>
         </div>
 
         <div class="feature-card">
           <div class="icon-wrapper">🔒</div>
-          <h3>Local Data Management</h3>
-          <p>No account registration or cloud database sync. Everything resides on your device's IndexedDB, protecting your privacy completely.</p>
+          <h3>Privacy-First Offline IndexedDB</h3>
+          <p>No user accounts, zero cloud trackers, completely offline. Uses high-performance Promise-based `idb` storage to securely save your feeds, read/unread states, and chat histories entirely on your local device.</p>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div>© 2026 RSS AI Reader. Built on Plasmo.</div>
+    <div>© 2026 RSS AI Reader. Built on Plasmo & React 19.</div>
     <div>
       <a href="https://github.com/yexiaochen/rss-ai-reader" style="margin-right: 1.5rem;">GitHub Repo</a>
       <a href="https://github.com/yexiaochen/rss-ai-reader/issues">Report Issue</a>
