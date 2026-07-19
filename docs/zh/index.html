@@ -4,6 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RSS AI Reader - 智能侧边栏 RSS 阅读器 & AI 助手</title>
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const langParam = urlParams.get('lang');
+    if (langParam === 'zh' || !localStorage.getItem('user-lang')) {
+      localStorage.setItem('user-lang', 'zh');
+    }
+  </script>
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -13,7 +20,7 @@
   <header>
     <div class="logo">RSS AI Reader</div>
     <div class="lang-selector">
-      <a href="../index.html">🌐 English</a>
+      <a href="../index.html?lang=en">🌐 English</a>
     </div>
   </header>
 
