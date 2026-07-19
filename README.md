@@ -18,7 +18,7 @@ An intelligent Chrome Side Panel RSS reader built with Plasmo. It features deep 
 *Coming soon...*
 
 ### Method 2: Manual Installation (Offline Extension)
-1. Go to the [Releases](https://github.com/yexiaocheen/rss-ai-reader/releases) page of this repository.
+1. Go to the [Releases](https://github.com/yexiaochen/rss-ai-reader/releases) page of this repository.
 2. Download the latest `chrome-mv3-prod.zip` package and extract it to a local folder.
 3. Open Google Chrome and navigate to `chrome://extensions/`.
 4. Turn on the **"Developer mode"** switch in the top-right corner.
@@ -26,7 +26,7 @@ An intelligent Chrome Side Panel RSS reader built with Plasmo. It features deep 
 
 ## Feedback and Support
 
-If you encounter any bugs or have feature requests, please submit an issue via the [Issues Page](https://github.com/yexiaocheen/rss-ai-reader/issues).
+If you encounter any bugs or have feature requests, please submit an issue via the [Issues Page](https://github.com/yexiaochen/rss-ai-reader/issues).
 
 ## License
 

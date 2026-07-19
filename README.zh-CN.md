@@ -18,7 +18,7 @@ RSS AI Reader 是一款基于 Plasmo 构建的智能 Chrome 侧栏 RSS 阅读器
 *即将上线...*
 
 ### 方法 2：离线手动安装（开发者模式）
-1. 前往本仓库的 [Releases](https://github.com/yexiaocheen/rss-ai-reader/releases) 页面。
+1. 前往本仓库的 [Releases](https://github.com/yexiaochen/rss-ai-reader/releases) 页面。
 2. 下载最新版的 `chrome-mv3-prod.zip` 压缩包，并在本地解压。
 3. 打开 Chrome 浏览器，访问地址：`chrome://extensions/`。
 4. 勾选右上角的**“开发者模式”**开关。
@@ -26,7 +26,7 @@ RSS AI Reader 是一款基于 Plasmo 构建的智能 Chrome 侧栏 RSS 阅读器
 
 ## 问题反馈
 
-如果您在使用过程中遇到任何 Bug，或有新的功能建议，欢迎前往 [Issues 页面](https://github.com/yexiaocheen/rss-ai-reader/issues) 提交反馈。
+如果您在使用过程中遇到任何 Bug，或有新的功能建议，欢迎前往 [Issues 页面](https://github.com/yexiaochen/rss-ai-reader/issues) 提交反馈。
 
 ## 授权协议
 
