@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RSS AI Reader - Intelligent Sidebar RSS & AI Assistant</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Redirecting...</title>
   <script>
+    // 1. 读取 URL 参数或 localStorage 缓存的语言偏好
     const urlParams = new URLSearchParams(window.location.search);
     const langParam = urlParams.get('lang');
     const savedLang = localStorage.getItem('user-lang');
@@ -16,88 +16,25 @@
 
     const currentLang = langParam || savedLang;
 
+    // 2. 根据最终语言做分流跳转
     if (currentLang === 'zh') {
-      window.location.href = './zh/index.html';
-    } else if (!currentLang) {
+      window.location.replace('./zh/index.html');
+    } else if (currentLang === 'en') {
+      window.location.replace('./en/index.html');
+    } else {
+      // 首次访问无记录：根据浏览器语言自适应分流
       const userLang = navigator.language || navigator.userLanguage;
       if (userLang.startsWith('zh')) {
-        window.location.href = './zh/index.html';
+        window.location.replace('./zh/index.html');
+      } else {
+        window.location.replace('./en/index.html');
       }
     }
   </script>
 </head>
 <body>
-  <div class="bg-glow"></div>
-  <div class="bg-glow-2"></div>
-
-  <header>
-    <div class="logo">RSS AI Reader</div>
-    <div class="lang-selector">
-      <a href="./zh/index.html?lang=zh">🌐 简体中文</a>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <span class="promo-badge">Free Promotion</span>
-      <h1>Intelligent Chrome Sidebar <br><span>RSS Reader & AI Copilot</span></h1>
-      <p class="hero-desc">
-        Aggregate subscription feeds right in your browser sidebar. Extract clean article body with one click, run custom AI commands, and chat contextually with your pages.
-      </p>
-      <div class="cta-buttons">
-        <a href="https://github.com/yexiaocheen/rss-ai-reader/releases" class="btn btn-primary">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Download Extension (.zip)
-        </a>
-        <a href="https://github.com/yexiaocheen/rss-ai-reader/issues" class="btn btn-secondary">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-          Feedback & Suggestion
-        </a>
-      </div>
-    </section>
-
-    <section>
-      <h2 class="section-title">Key Highlights</h2>
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="icon-wrapper">📱</div>
-          <h3>Smart Sidebar Layout</h3>
-          <p>Split-pane layout lets you read feeds on one side and communicate with the AI Assistant on the other side. Supports sliding transitions.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="icon-wrapper">⚡</div>
-          <h3>Web Content Extraction</h3>
-          <p>Utilizes Readability algorithms to pull clean content. Automatically filter out ads/sidebars, and generate outline summaries in seconds.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="icon-wrapper">⚙️</div>
-          <h3>Custom Quick Actions</h3>
-          <p>Configure quick command prompts (e.g. summarize, outline, explain, translate) and execute them instantly with one click.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="icon-wrapper">🧠</div>
-          <h3>Bring Your Own Keys (BYOK)</h3>
-          <p>Plug in your custom OpenAI/DeepSeek compatible API URL and Key. Built-in model list automatic retrieval.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="icon-wrapper">🔒</div>
-          <h3>Local Privacy Standard</h3>
-          <p>No account registration or cloud database sync. Everything resides on your device's IndexedDB, protecting your privacy completely.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div>© 2026 RSS AI Reader. Built on Plasmo.</div>
-    <div>
-      <a href="https://github.com/yexiaocheen/rss-ai-reader" style="margin-right: 1.5rem;">GitHub Repo</a>
-      <a href="https://github.com/yexiaocheen/rss-ai-reader/issues">Report Issue</a>
-    </div>
-  </footer>
+  <p style="text-align: center; margin-top: 10%; font-family: sans-serif; color: #9ca3af;">
+    Redirecting to your language version...
+  </p>
 </body>
 </html>
