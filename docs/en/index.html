@@ -270,9 +270,7 @@
         <div class="feature-card">
           <div class="icon-wrapper">⚡</div>
           <h3>8-Step Page Extraction Engine</h3>
-          <p>Combines Mozilla Readability with a CETD (Text Density) engine. Featuring stable DOM quiescence wait and a
-            robust 3-way strategy fallback (Readability → CETD → Fullbody Fallback), it extracts ad-free Markdown from
-            complex SPA pages (up to 5MB) in milliseconds.</p>
+          <p>Combines DOM quiescence tracking, Mozilla Readability, and a CETD text-density engine. Featuring 4-round DOM noise cleaning, 50-char quality floor gating, and a 3-way fallback (Readability → CETD → Fullbody), it extracts ad-free Markdown from complex SPA pages (up to 5MB) in milliseconds.</p>
         </div>
 
         <div class="feature-card">
@@ -287,17 +285,13 @@
         <div class="feature-card">
           <div class="icon-wrapper">📊</div>
           <h3>Mermaid Auto-Fix & Fullscreen Zoom</h3>
-          <p>Allows AI to output gorgeous Mermaid flowcharts directly in chat. Features a background self-healing parser
-            (using a local storage event listener) that intercepts syntax/render errors, requests the AI to auto-fix the
-            syntax on-the-fly, and renders it in a full-screen zoomable browser tab.</p>
+          <p>Allows AI to output Mermaid flowcharts directly in chat. When syntax rendering errors occur, click the fix button to trigger an AI repair flow that resolves syntax errors, with high-fidelity full-screen zoom in a separate tab.</p>
         </div>
 
         <div class="feature-card">
           <div class="icon-wrapper">🔍</div>
           <h3>Highlight Q&A & Role Awareness</h3>
-          <p>Content script debounces and tracks selection changes, with intelligent node role detection (recognizing
-            whether you highlighted a CODE block, HEADING, or TEXT block). Let AI instantly inherit highlighted context
-            for zero-copy, zero-typing deep dives.</p>
+          <p>Content script debounces and tracks selection changes with node role detection (recognizing CODE, HEADING, or TEXT blocks), automatically binding selected text as context above the chat input.</p>
         </div>
 
         <div class="feature-card">

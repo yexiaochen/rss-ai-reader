@@ -10,9 +10,9 @@ RSS AI Reader is an intelligent Chrome Side Panel RSS reader built on top of **P
 
 ### ⚡ 1. 8-Step Page Extraction Engine
 Designed for modern dynamic Single Page Applications (SPAs) with complex DOM trees, our custom **8-step page extraction pipeline** provides:
-- **DOM Quiescence Tracking**: Automatically waits for lazy-loaded assets and JS-rendered elements to complete.
-- **Mozilla Readability & CETD (Text Density Scoring)**: Combined into a robust 3-way fallback strategy (Readability → CETD → Fullbody Fallback).
-- **DOM Size Safeguards**: Safely handles large parsed DOM structures (up to 5MB) to compile pristine, ad-free Markdown contents in milliseconds.
+- **DOM Quiescence Tracking**: Automatically detects rendering stability using MutationObserver and SPA framework markers (Vue/React/Nuxt/Next.js).
+- **Mozilla Readability & CETD Scoring**: Combines into a 3-way fallback strategy (Readability → CETD → Fullbody Fallback) with a 50-character quality floor gate.
+- **4-Round Path-Mapped Noise Cleaning & Retries**: Cleans hidden nodes, semantic tags, and popups (while preserving comment systems like Giscus/Disqus), backed by exponential-backoff crash recovery and a 5MB DOM safety safeguard.
 
 ### 🧠 2. Proportional Token Budgeting & Adaptive Pure Chat
 Features a custom **proportional token allocation and scaling algorithm**, coupled with a dual-track pure chat mode:
@@ -22,11 +22,11 @@ Features a custom **proportional token allocation and scaling algorithm**, coupl
 ### 🔍 3. Highlight Q&A & DOM Role Awareness
 The Content Script actively monitors mouse highlights and selection changes on the host page to enable seamless **Highlight Selection Dialogues**:
 - Integrates high-frequency debouncing and detects node roles (such as **CODE blocks**, **HEADINGs**, or standard **TEXT** paragraphs).
-- A selection badge floats above the sidebar input box in real time. Click it to sync the highlighted text directly as context, avoiding the hassle of copying and pasting manually.
+- A selection badge automatically appears above the chat input in real time when text is selected, automatically attaching it into the prompt context when sending (or click to clear).
 
 ### 📊 4. Mermaid Diagram Auto-Fix & Fullscreen Rendering (Mermaid Auto-Fix & View)
 Renders Mermaid flowcharts, sequential diagrams, and mindmaps directly within the chat bubble:
-- **Self-Healing Background Pipeline**: Powered by `chrome.storage.local` event listeners. When rendering faults occur, the background worker quietly catches the syntax errors and dispatches a healing prompt to the LLM to auto-fix the syntax on-the-fly.
+- **AI Syntax Self-Healing**: When rendering faults occur in Mermaid diagrams, click the fix button on the error container to trigger an AI repair flow that quietly resolves syntax errors and re-renders the diagram.
 - Supports single-click fullscreen high-fidelity zoom inside a separate browser tab.
 
 ### 🔄 5. SW Port-Based Streaming Communication
@@ -75,7 +75,7 @@ Utilizes the high-performance `feedsmith` parser (achieving **4-5x faster** pars
 1. **Host Page Navigation**: Click any article card in your RSS list. The extension automatically **navigates your active browser tab to the article's original link** and marks the item as read in the sidebar.
 2. **Silent Web Extraction**: Click the module toggle button in the sidebar header to switch from **`RSS`** to **`Chat`**. When the sidebar detects you are viewing the newly navigated article page, the Content Script immediately starts the **8-step extraction pipeline** in the background, making the pure Markdown context ready for chat.
 3. **One-Click Quick Actions**: At the top of the Chat panel, click any built-in action shortcut (**`Summarize`**, **`Outline`**, **`Explain`**, **`Translate`**). The AI instantly compiles an summary and comment above the text.
-4. **Seamless Highlight & Selection Q&A**: When reading any article or browsing any webpage, simply **highlight any code snippet, technical term, or paragraph** with your mouse. A floating **[Selection] badge** will instantly appear above the sidebar input. Click it once to bind the selection as context, type your request (e.g., "Explain this block of code", or "Translate this phrase"), and the AI will respond instantly with extreme precision!
+4. **Seamless Highlight & Selection Q&A**: When reading any article or browsing any webpage, simply **highlight any code snippet, technical term, or paragraph** with your mouse. A **[Selection] badge** will automatically appear above the chat input. The highlighted text is automatically attached as context when you send a prompt (or click the badge to clear it), enabling precise Q&A on your selection!
 5. **Flexible Free Chatting**: When you are on a blank tab, New Tab, or a `chrome://` system page, the sidepanel automatically activates **"Pure Chat Mode"** so you can talk with the AI freely. In standard web contexts, you can also toggle the Context Mode selector below the input to **"None"** to initiate a clean, unrestricted conversation.
 
 ---
