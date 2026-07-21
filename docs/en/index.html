@@ -43,6 +43,200 @@
       </div>
     </section>
 
+    <section class="carousel-section">
+      <div class="carousel-container" id="carousel">
+        <button class="carousel-btn carousel-btn-prev" id="carouselPrev" aria-label="Previous slide">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="carousel-btn carousel-btn-next" id="carouselNext" aria-label="Next slide">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+
+        <div class="carousel-viewport" id="carouselViewport" title="Click to enlarge">
+          <div class="carousel-track" id="carouselTrack">
+            <!-- Slide 1 -->
+            <div class="carousel-slide">
+              <img src="../assets/slide-1.jpg" alt="Smart Extraction & Deep Explanation" loading="lazy">
+              <div class="carousel-caption">
+                <span class="badge">AI Copilot</span>
+                <h4>Smart Article Extraction & Deep Paper Breakdown</h4>
+                <p>8-step engine strips web noise, delivering instant multi-layer summaries with DeepSeek reasoning streams.</p>
+              </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="carousel-slide">
+              <img src="../assets/slide-2.jpg" alt="Highlight Q&A & Context Perception" loading="lazy">
+              <div class="carousel-caption">
+                <span class="badge">Highlight Q&A</span>
+                <h4>Selection Awareness & Zero-Copy Quick Actions</h4>
+                <p>Debounces selection changes, auto-detects element roles for zero-copy explanation and translation.</p>
+              </div>
+            </div>
+            <!-- Slide 3 -->
+            <div class="carousel-slide">
+              <img src="../assets/slide-3.jpg" alt="Mermaid Flowcharts & Quote Reply" loading="lazy">
+              <div class="carousel-caption">
+                <span class="badge">Mermaid & Quote</span>
+                <h4>Mermaid Auto-Fix Flowchart & Precision Quote Replies</h4>
+                <p>Self-healing syntax error parser with full-screen zoom, plus multi-turn quote reply tracking.</p>
+              </div>
+            </div>
+            <!-- Slide 4 -->
+            <div class="carousel-slide">
+              <img src="../assets/slide-4.jpg" alt="Feed Management & OPML Import/Export" loading="lazy">
+              <div class="carousel-caption">
+                <span class="badge">OPML & Feeds</span>
+                <h4>Full Feed Management & 4-5x Faster OPML Migration</h4>
+                <p>Powered by the feedsmith parser to seamlessly import or backup feeds from Feedly or NetNewsWire.</p>
+              </div>
+            </div>
+            <!-- Slide 5 -->
+            <div class="carousel-slide">
+              <img src="../assets/slide-5.jpg" alt="Article Stream & Feed Translation" loading="lazy">
+              <div class="carousel-caption">
+                <span class="badge">Feed Stream</span>
+                <h4>Aggregate Article Stream & Background Feed Translation</h4>
+                <p>Service Worker async queue quietly translates international feed titles into natural localized text.</p>
+              </div>
+            </div>
+            <!-- Slide 6 -->
+            <div class="carousel-slide">
+              <img src="../assets/slide-6.jpg" alt="Adaptive Pure Chat Copilot" loading="lazy">
+              <div class="carousel-caption">
+                <span class="badge">Pure Chat</span>
+                <h4>Adaptive Pure Chat Mode on Blank & System Pages</h4>
+                <p>Automatically detects non-web context to switch into a lightweight, distraction-free AI assistant.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-dots" id="carouselDots">
+          <button class="carousel-dot active" aria-label="Slide 1"></button>
+          <button class="carousel-dot" aria-label="Slide 2"></button>
+          <button class="carousel-dot" aria-label="Slide 3"></button>
+          <button class="carousel-dot" aria-label="Slide 4"></button>
+          <button class="carousel-dot" aria-label="Slide 5"></button>
+          <button class="carousel-dot" aria-label="Slide 6"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="carousel-modal" id="carouselModal">
+      <button class="carousel-modal-close" id="carouselModalClose" aria-label="Close modal">&times;</button>
+      <img id="carouselModalImg" src="" alt="Full view">
+    </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const track = document.getElementById('carouselTrack');
+        const slides = Array.from(track.children);
+        const prevBtn = document.getElementById('carouselPrev');
+        const nextBtn = document.getElementById('carouselNext');
+        const dotsNav = document.getElementById('carouselDots');
+        const dots = Array.from(dotsNav.children);
+        const viewport = document.getElementById('carouselViewport');
+        const modal = document.getElementById('carouselModal');
+        const modalImg = document.getElementById('carouselModalImg');
+        const modalClose = document.getElementById('carouselModalClose');
+        const container = document.getElementById('carousel');
+
+        let currentIndex = 0;
+        let autoplayTimer = null;
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        const updateSlide = (index) => {
+          currentIndex = (index + slides.length) % slides.length;
+          track.style.transform = `translateX(-${currentIndex * 100}%)`;
+          dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === currentIndex);
+          });
+        };
+
+        const startAutoplay = () => {
+          stopAutoplay();
+          autoplayTimer = setInterval(() => {
+            updateSlide(currentIndex + 1);
+          }, 5000);
+        };
+
+        const stopAutoplay = () => {
+          if (autoplayTimer) clearInterval(autoplayTimer);
+        };
+
+        prevBtn.addEventListener('click', () => {
+          updateSlide(currentIndex - 1);
+          startAutoplay();
+        });
+
+        nextBtn.addEventListener('click', () => {
+          updateSlide(currentIndex + 1);
+          startAutoplay();
+        });
+
+        dots.forEach((dot, i) => {
+          dot.addEventListener('click', () => {
+            updateSlide(i);
+            startAutoplay();
+          });
+        });
+
+        container.addEventListener('mouseenter', stopAutoplay);
+        container.addEventListener('mouseleave', startAutoplay);
+
+        viewport.addEventListener('touchstart', (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        viewport.addEventListener('touchend', (e) => {
+          touchEndX = e.changedTouches[0].screenX;
+          if (touchStartX - touchEndX > 40) {
+            updateSlide(currentIndex + 1);
+            startAutoplay();
+          } else if (touchEndX - touchStartX > 40) {
+            updateSlide(currentIndex - 1);
+            startAutoplay();
+          }
+        }, { passive: true });
+
+        viewport.addEventListener('click', () => {
+          const activeImg = slides[currentIndex].querySelector('img');
+          modalImg.src = activeImg.src;
+          modalImg.alt = activeImg.alt;
+          modal.classList.add('open');
+          stopAutoplay();
+        });
+
+        const closeModal = () => {
+          modal.classList.remove('open');
+          startAutoplay();
+        };
+
+        modalClose.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal || e.target === modalClose) closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (modal.classList.contains('open')) {
+            if (e.key === 'Escape') closeModal();
+          } else {
+            if (e.key === 'ArrowLeft') {
+              updateSlide(currentIndex - 1);
+              startAutoplay();
+            } else if (e.key === 'ArrowRight') {
+              updateSlide(currentIndex + 1);
+              startAutoplay();
+            }
+          }
+        });
+
+        startAutoplay();
+      });
+    </script>
+
     <section>
       <h2 class="section-title">Key Engineering Highlights</h2>
       <div class="features-grid">

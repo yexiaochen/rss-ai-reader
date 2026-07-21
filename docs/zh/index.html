@@ -43,6 +43,200 @@
       </div>
     </section>
 
+    <section class="carousel-section">
+      <div class="carousel-container" id="carousel">
+        <button class="carousel-btn carousel-btn-prev" id="carouselPrev" aria-label="Previous slide">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="carousel-btn carousel-btn-next" id="carouselNext" aria-label="Next slide">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+
+        <div class="carousel-viewport" id="carouselViewport" title="点击放大预览">
+          <div class="carousel-track" id="carouselTrack">
+            <!-- Slide 1 -->
+            <div class="carousel-slide">
+              <img src="../assets/slide-1.jpg" alt="智能正文提取与深度解读" loading="lazy">
+              <div class="carousel-caption">
+                <span class="badge">AI Copilot</span>
+                <h4>智能正文提取与论文/文章深度解读</h4>
+                <p>自动清洗无用噪音，8步引擎脱水精读，支持快捷指令一键多维解构与 DeepSeek 思维链增量流式输出</p>
+              </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="carousel-slide">
+              <img src="../assets/slide-2.jpg" alt="划词感知与快捷问答" loading="lazy">
+              <div class="carousel-caption">
+                <span class="badge">Highlight Q&A</span>
+                <h4>划词选区感知与零复制极速问答</h4>
+                <p>智能高频防抖感应选区角色，一键绑定当前上下文进行段落翻译、代码解释与学术阐释</p>
+              </div>
+            </div>
+            <!-- Slide 3 -->
+            <div class="carousel-slide">
+              <img src="../assets/slide-3.jpg" alt="Mermaid 流程图生成与引用回复" loading="lazy">
+              <div class="carousel-caption">
+                <span class="badge">Mermaid & Quote</span>
+                <h4>Mermaid 流程图自动纠错与引用回复</h4>
+                <p>内置自研语法自动修复流与高保真全屏缩放，支持多轮对话中针对特定回答精确引用追踪</p>
+              </div>
+            </div>
+            <!-- Slide 4 -->
+            <div class="carousel-slide">
+              <img src="../assets/slide-4.jpg" alt="RSS 订阅管理与 OPML 导入导出" loading="lazy">
+              <div class="carousel-caption">
+                <span class="badge">OPML & Feeds</span>
+                <h4>RSS 订阅源全能管理与 OPML 4-5倍极速迁移</h4>
+                <p>搭载 feedsmith 解析引擎，无缝兼容 Feedly、NetNewsWire 等主流阅读器导入导出</p>
+              </div>
+            </div>
+            <!-- Slide 5 -->
+            <div class="carousel-slide">
+              <img src="../assets/slide-5.jpg" alt="文章聚合列表与后台标题翻译" loading="lazy">
+              <div class="carousel-caption">
+                <span class="badge">Feed Stream</span>
+                <h4>文章聚合列表与 Service Worker 后台自动标题翻译</h4>
+                <p>无需手翻，异步队列静默将国外优质简报与博客标题转换为流畅中文</p>
+              </div>
+            </div>
+            <!-- Slide 6 -->
+            <div class="carousel-slide">
+              <img src="../assets/slide-6.jpg" alt="独立纯聊天随身 Copilot" loading="lazy">
+              <div class="carousel-caption">
+                <span class="badge">Pure Chat</span>
+                <h4>空白页与系统页下的自适应纯聊天状态</h4>
+                <p>自动感应无网页上下文场景，零干扰随时发起自由问答与灵感碰撞</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-dots" id="carouselDots">
+          <button class="carousel-dot active" aria-label="Slide 1"></button>
+          <button class="carousel-dot" aria-label="Slide 2"></button>
+          <button class="carousel-dot" aria-label="Slide 3"></button>
+          <button class="carousel-dot" aria-label="Slide 4"></button>
+          <button class="carousel-dot" aria-label="Slide 5"></button>
+          <button class="carousel-dot" aria-label="Slide 6"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="carousel-modal" id="carouselModal">
+      <button class="carousel-modal-close" id="carouselModalClose" aria-label="Close modal">&times;</button>
+      <img id="carouselModalImg" src="" alt="Full view">
+    </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const track = document.getElementById('carouselTrack');
+        const slides = Array.from(track.children);
+        const prevBtn = document.getElementById('carouselPrev');
+        const nextBtn = document.getElementById('carouselNext');
+        const dotsNav = document.getElementById('carouselDots');
+        const dots = Array.from(dotsNav.children);
+        const viewport = document.getElementById('carouselViewport');
+        const modal = document.getElementById('carouselModal');
+        const modalImg = document.getElementById('carouselModalImg');
+        const modalClose = document.getElementById('carouselModalClose');
+        const container = document.getElementById('carousel');
+
+        let currentIndex = 0;
+        let autoplayTimer = null;
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        const updateSlide = (index) => {
+          currentIndex = (index + slides.length) % slides.length;
+          track.style.transform = `translateX(-${currentIndex * 100}%)`;
+          dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === currentIndex);
+          });
+        };
+
+        const startAutoplay = () => {
+          stopAutoplay();
+          autoplayTimer = setInterval(() => {
+            updateSlide(currentIndex + 1);
+          }, 5000);
+        };
+
+        const stopAutoplay = () => {
+          if (autoplayTimer) clearInterval(autoplayTimer);
+        };
+
+        prevBtn.addEventListener('click', () => {
+          updateSlide(currentIndex - 1);
+          startAutoplay();
+        });
+
+        nextBtn.addEventListener('click', () => {
+          updateSlide(currentIndex + 1);
+          startAutoplay();
+        });
+
+        dots.forEach((dot, i) => {
+          dot.addEventListener('click', () => {
+            updateSlide(i);
+            startAutoplay();
+          });
+        });
+
+        container.addEventListener('mouseenter', stopAutoplay);
+        container.addEventListener('mouseleave', startAutoplay);
+
+        viewport.addEventListener('touchstart', (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        viewport.addEventListener('touchend', (e) => {
+          touchEndX = e.changedTouches[0].screenX;
+          if (touchStartX - touchEndX > 40) {
+            updateSlide(currentIndex + 1);
+            startAutoplay();
+          } else if (touchEndX - touchStartX > 40) {
+            updateSlide(currentIndex - 1);
+            startAutoplay();
+          }
+        }, { passive: true });
+
+        viewport.addEventListener('click', () => {
+          const activeImg = slides[currentIndex].querySelector('img');
+          modalImg.src = activeImg.src;
+          modalImg.alt = activeImg.alt;
+          modal.classList.add('open');
+          stopAutoplay();
+        });
+
+        const closeModal = () => {
+          modal.classList.remove('open');
+          startAutoplay();
+        };
+
+        modalClose.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal || e.target === modalClose) closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (modal.classList.contains('open')) {
+            if (e.key === 'Escape') closeModal();
+          } else {
+            if (e.key === 'ArrowLeft') {
+              updateSlide(currentIndex - 1);
+              startAutoplay();
+            } else if (e.key === 'ArrowRight') {
+              updateSlide(currentIndex + 1);
+              startAutoplay();
+            }
+          }
+        });
+
+        startAutoplay();
+      });
+    </script>
+
     <section>
       <h2 class="section-title">核心技术亮点</h2>
       <div class="features-grid">
