@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,14 +12,19 @@
       localStorage.setItem('user-lang', 'zh');
     }
   </script>
+  <link rel="icon" type="image/png" href="../assets/icon.png">
   <link rel="stylesheet" href="../style.css">
 </head>
+
 <body>
   <div class="bg-glow"></div>
   <div class="bg-glow-2"></div>
 
   <header>
-    <div class="logo">RSS AI Reader</div>
+    <div class="logo">
+      <img src="../assets/icon.png" alt="RSS AI Reader Logo" class="logo-icon">
+      <span>RSS AI Reader</span>
+    </div>
     <div class="lang-selector">
       <a href="../en/index.html?lang=en">🌐 English</a>
     </div>
@@ -26,6 +32,7 @@
 
   <main>
     <section class="hero">
+      <img src="../assets/icon.png" alt="RSS AI Reader Icon" class="hero-logo">
       <span class="promo-badge">开源文档 & 社区</span>
       <h1>智能 Chrome 侧栏 <br><span>RSS 阅读器 & AI 智能 Copilot</span></h1>
       <p class="hero-desc">
@@ -33,11 +40,20 @@
       </p>
       <div class="cta-buttons">
         <a href="https://github.com/yexiaochen/rss-ai-reader/releases" class="btn btn-primary">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
           下载离线安装包 (.zip)
         </a>
         <a href="https://github.com/yexiaochen/rss-ai-reader/issues" class="btn btn-secondary">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          </svg>
           提交 Bug 或反馈建议
         </a>
       </div>
@@ -46,14 +62,38 @@
     <section class="carousel-section">
       <div class="carousel-container" id="carousel">
         <button class="carousel-btn carousel-btn-prev" id="carouselPrev" aria-label="Previous slide">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
         </button>
         <button class="carousel-btn carousel-btn-next" id="carouselNext" aria-label="Next slide">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
         </button>
 
         <div class="carousel-viewport" id="carouselViewport" title="点击放大预览">
           <div class="carousel-track" id="carouselTrack">
+            <!-- Slide 4 -->
+            <div class="carousel-slide">
+              <img src="../assets/slide-4.jpg" alt="RSS 订阅管理与 OPML 导入导出" loading="lazy">
+              <div class="carousel-caption">
+                <span class="badge">OPML & Feeds</span>
+                <h4>RSS 订阅源全能管理与 OPML 4-5倍极速迁移</h4>
+                <p>搭载 feedsmith 解析引擎，无缝兼容 Feedly、NetNewsWire 等主流阅读器导入导出</p>
+              </div>
+            </div>
+            <!-- Slide 5 -->
+            <div class="carousel-slide">
+              <img src="../assets/slide-5.jpg" alt="文章聚合列表与后台标题翻译" loading="lazy">
+              <div class="carousel-caption">
+                <span class="badge">Feed Stream</span>
+                <h4>文章聚合列表与 Service Worker 后台自动标题翻译</h4>
+                <p>无需手翻，异步队列静默将国外优质简报与博客标题转换为流畅中文</p>
+              </div>
+            </div>
             <!-- Slide 1 -->
             <div class="carousel-slide">
               <img src="../assets/slide-1.jpg" alt="智能正文提取与深度解读" loading="lazy">
@@ -79,24 +119,6 @@
                 <span class="badge">Mermaid & Quote</span>
                 <h4>Mermaid 流程图自动纠错与引用回复</h4>
                 <p>内置自研语法自动修复流与高保真全屏缩放，支持多轮对话中针对特定回答精确引用追踪</p>
-              </div>
-            </div>
-            <!-- Slide 4 -->
-            <div class="carousel-slide">
-              <img src="../assets/slide-4.jpg" alt="RSS 订阅管理与 OPML 导入导出" loading="lazy">
-              <div class="carousel-caption">
-                <span class="badge">OPML & Feeds</span>
-                <h4>RSS 订阅源全能管理与 OPML 4-5倍极速迁移</h4>
-                <p>搭载 feedsmith 解析引擎，无缝兼容 Feedly、NetNewsWire 等主流阅读器导入导出</p>
-              </div>
-            </div>
-            <!-- Slide 5 -->
-            <div class="carousel-slide">
-              <img src="../assets/slide-5.jpg" alt="文章聚合列表与后台标题翻译" loading="lazy">
-              <div class="carousel-caption">
-                <span class="badge">Feed Stream</span>
-                <h4>文章聚合列表与 Service Worker 后台自动标题翻译</h4>
-                <p>无需手翻，异步队列静默将国外优质简报与博客标题转换为流畅中文</p>
               </div>
             </div>
             <!-- Slide 6 -->
@@ -243,19 +265,22 @@
         <div class="feature-card">
           <div class="icon-wrapper">⚡</div>
           <h3>8步智能正文提取管线</h3>
-          <p>融合 Mozilla Readability 与 CETD（文本密度算法）引擎，配备 3 层降级兜底与 DOM 稳定检测。即便是 5MB 大型的复杂动态单页应用（SPA），也能秒级脱水出零广告、零噪声的纯净 Markdown。</p>
+          <p>融合 Mozilla Readability 与 CETD（文本密度算法）引擎，配备 3 层降级兜底与 DOM 稳定检测。即便是 5MB 大型的复杂动态单页应用（SPA），也能秒级脱水出零广告、零噪声的纯净
+            Markdown。</p>
         </div>
 
         <div class="feature-card">
           <div class="icon-wrapper">🧠</div>
           <h3>多模式 RAG 与自适应纯聊天</h3>
-          <p>内置 Token 预算按需比例分配算法。在发送前自动评估当前模型窗口，在全文、段落检索、大纲提炼和<b>纯聊天模式</b>中无缝切换。在空白页或系统页面下还会自动切入纯聊天状态，摆脱网页噪音，作为你的 AI 随身小助理。</p>
+          <p>内置 Token 预算按需比例分配算法。在发送前自动评估当前模型窗口，在全文、段落检索、大纲提炼和<b>纯聊天模式</b>中无缝切换。在空白页或系统页面下还会自动切入纯聊天状态，摆脱网页噪音，作为你的 AI
+            随身小助理。</p>
         </div>
 
         <div class="feature-card">
           <div class="icon-wrapper">📊</div>
           <h3>Mermaid 流程图自动纠错与缩放</h3>
-          <p>支持 AI 在对话框直接输出 Mermaid 图表。内置自研的 Mermaid 语法自动修复流——当渲染出错时，后台（Storage 监听）静默捕获并二次调度 AI 修复渲染，并支持一键在新标签页全屏高保真缩放预览。</p>
+          <p>支持 AI 在对话框直接输出 Mermaid 图表。内置自研的 Mermaid 语法自动修复流——当渲染出错时，后台（Storage 监听）静默捕获并二次调度 AI
+            修复渲染，并支持一键在新标签页全屏高保真缩放预览。</p>
         </div>
 
         <div class="feature-card">
@@ -267,13 +292,15 @@
         <div class="feature-card">
           <div class="icon-wrapper">🔄</div>
           <h3>后台 Port 流式双向通信</h3>
-          <p>AI 调用完全在 Service Worker 中执行，100% 避开 CORS 跨域拦截。基于 Port 长连接将 token 增量、DeepSeek 思维链（reasoning）及工具执行状态流式传递给侧栏，并伴有 Keepalive 链路防 SW 休眠。</p>
+          <p>AI 调用完全在 Service Worker 中执行，100% 避开 CORS 跨域拦截。基于 Port 长连接将 token 增量、DeepSeek
+            思维链（reasoning）及工具执行状态流式传递给侧栏，并伴有 Keepalive 链路防 SW 休眠。</p>
         </div>
 
         <div class="feature-card">
           <div class="icon-wrapper">🧭</div>
           <h3>SPA 动态路由追踪与窗口隔离</h3>
-          <p>针对现代前端单页应用（如 Twitter、YouTube 等）页面内无刷新跳转，通过 Monkey-patch 劫持 `history.pushState/replaceState` 接口。实现前端路由切换时自动、静默重新提取正文，并利用多窗口隔离防数据污染。</p>
+          <p>针对现代前端单页应用（如 Twitter、YouTube 等）页面内无刷新跳转，通过 Monkey-patch 劫持 `history.pushState/replaceState`
+            接口。实现前端路由切换时自动、静默重新提取正文，并利用多窗口隔离防数据污染。</p>
         </div>
 
         <div class="feature-card">
@@ -285,7 +312,8 @@
         <div class="feature-card">
           <div class="icon-wrapper">📂</div>
           <h3>OPML 标准一键无损互迁</h3>
-          <p>搭载高性能 `feedsmith` 解析器，解析 OPML 1.0/2.0 标准订阅源。相较传统 rss-parser benchmark 性能提升 4-5 倍。可直接将 Feedly、NetNewsWire、Inoreader 中的备份订阅源秒级导入或无损导出。</p>
+          <p>搭载高性能 `feedsmith` 解析器，解析 OPML 1.0/2.0 标准订阅源。相较传统 rss-parser benchmark 性能提升 4-5 倍。可直接将
+            Feedly、NetNewsWire、Inoreader 中的备份订阅源秒级导入或无损导出。</p>
         </div>
 
         <div class="feature-card">
@@ -305,4 +333,5 @@
     </div>
   </footer>
 </body>
+
 </html>

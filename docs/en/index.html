@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RSS AI Reader - Intelligent Sidebar RSS & AI Assistant</title>
+  <link rel="icon" type="image/png" href="../assets/icon.png">
   <link rel="stylesheet" href="../style.css">
   <script>
     const urlParams = new URLSearchParams(window.location.search);
@@ -13,12 +15,16 @@
     }
   </script>
 </head>
+
 <body>
   <div class="bg-glow"></div>
   <div class="bg-glow-2"></div>
 
   <header>
-    <div class="logo">RSS AI Reader</div>
+    <div class="logo">
+      <img src="../assets/icon.png" alt="RSS AI Reader Logo" class="logo-icon">
+      <span>RSS AI Reader</span>
+    </div>
     <div class="lang-selector">
       <a href="../zh/index.html?lang=zh">🌐 简体中文</a>
     </div>
@@ -26,18 +32,29 @@
 
   <main>
     <section class="hero">
+      <img src="../assets/icon.png" alt="RSS AI Reader Icon" class="hero-logo">
       <span class="promo-badge">Open Source Docs & Community</span>
       <h1>Intelligent Chrome Sidebar <br><span>RSS Reader & AI Copilot</span></h1>
       <p class="hero-desc">
-        Aggregate subscription feeds right in your browser sidebar. Powered by an 8-step webpage extraction pipeline, adaptive pure chatting, zero-copy highlight Q&A, and self-healing Mermaid diagrams.
+        Aggregate subscription feeds right in your browser sidebar. Powered by an 8-step webpage extraction pipeline,
+        adaptive pure chatting, zero-copy highlight Q&A, and self-healing Mermaid diagrams.
       </p>
       <div class="cta-buttons">
         <a href="https://github.com/yexiaochen/rss-ai-reader/releases" class="btn btn-primary">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
           Download Extension (.zip)
         </a>
         <a href="https://github.com/yexiaochen/rss-ai-reader/issues" class="btn btn-secondary">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          </svg>
           Feedback & Suggestion
         </a>
       </div>
@@ -46,41 +63,20 @@
     <section class="carousel-section">
       <div class="carousel-container" id="carousel">
         <button class="carousel-btn carousel-btn-prev" id="carouselPrev" aria-label="Previous slide">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
         </button>
         <button class="carousel-btn carousel-btn-next" id="carouselNext" aria-label="Next slide">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
         </button>
 
         <div class="carousel-viewport" id="carouselViewport" title="Click to enlarge">
           <div class="carousel-track" id="carouselTrack">
-            <!-- Slide 1 -->
-            <div class="carousel-slide">
-              <img src="../assets/slide-1.jpg" alt="Smart Extraction & Deep Explanation" loading="lazy">
-              <div class="carousel-caption">
-                <span class="badge">AI Copilot</span>
-                <h4>Smart Article Extraction & Deep Paper Breakdown</h4>
-                <p>8-step engine strips web noise, delivering instant multi-layer summaries with DeepSeek reasoning streams.</p>
-              </div>
-            </div>
-            <!-- Slide 2 -->
-            <div class="carousel-slide">
-              <img src="../assets/slide-2.jpg" alt="Highlight Q&A & Context Perception" loading="lazy">
-              <div class="carousel-caption">
-                <span class="badge">Highlight Q&A</span>
-                <h4>Selection Awareness & Zero-Copy Quick Actions</h4>
-                <p>Debounces selection changes, auto-detects element roles for zero-copy explanation and translation.</p>
-              </div>
-            </div>
-            <!-- Slide 3 -->
-            <div class="carousel-slide">
-              <img src="../assets/slide-3.jpg" alt="Mermaid Flowcharts & Quote Reply" loading="lazy">
-              <div class="carousel-caption">
-                <span class="badge">Mermaid & Quote</span>
-                <h4>Mermaid Auto-Fix Flowchart & Precision Quote Replies</h4>
-                <p>Self-healing syntax error parser with full-screen zoom, plus multi-turn quote reply tracking.</p>
-              </div>
-            </div>
             <!-- Slide 4 -->
             <div class="carousel-slide">
               <img src="../assets/slide-4.jpg" alt="Feed Management & OPML Import/Export" loading="lazy">
@@ -96,7 +92,37 @@
               <div class="carousel-caption">
                 <span class="badge">Feed Stream</span>
                 <h4>Aggregate Article Stream & Background Feed Translation</h4>
-                <p>Service Worker async queue quietly translates international feed titles into natural localized text.</p>
+                <p>Service Worker async queue quietly translates international feed titles into natural localized text.
+                </p>
+              </div>
+            </div>
+            <!-- Slide 1 -->
+            <div class="carousel-slide">
+              <img src="../assets/slide-1.jpg" alt="Smart Extraction & Deep Explanation" loading="lazy">
+              <div class="carousel-caption">
+                <span class="badge">AI Copilot</span>
+                <h4>Smart Article Extraction & Deep Paper Breakdown</h4>
+                <p>8-step engine strips web noise, delivering instant multi-layer summaries with DeepSeek reasoning
+                  streams.</p>
+              </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="carousel-slide">
+              <img src="../assets/slide-2.jpg" alt="Highlight Q&A & Context Perception" loading="lazy">
+              <div class="carousel-caption">
+                <span class="badge">Highlight Q&A</span>
+                <h4>Selection Awareness & Zero-Copy Quick Actions</h4>
+                <p>Debounces selection changes, auto-detects element roles for zero-copy explanation and translation.
+                </p>
+              </div>
+            </div>
+            <!-- Slide 3 -->
+            <div class="carousel-slide">
+              <img src="../assets/slide-3.jpg" alt="Mermaid Flowcharts & Quote Reply" loading="lazy">
+              <div class="carousel-caption">
+                <span class="badge">Mermaid & Quote</span>
+                <h4>Mermaid Auto-Fix Flowchart & Precision Quote Replies</h4>
+                <p>Self-healing syntax error parser with full-screen zoom, plus multi-turn quote reply tracking.</p>
               </div>
             </div>
             <!-- Slide 6 -->
@@ -105,7 +131,8 @@
               <div class="carousel-caption">
                 <span class="badge">Pure Chat</span>
                 <h4>Adaptive Pure Chat Mode on Blank & System Pages</h4>
-                <p>Automatically detects non-web context to switch into a lightweight, distraction-free AI assistant.</p>
+                <p>Automatically detects non-web context to switch into a lightweight, distraction-free AI assistant.
+                </p>
               </div>
             </div>
           </div>
@@ -243,55 +270,74 @@
         <div class="feature-card">
           <div class="icon-wrapper">⚡</div>
           <h3>8-Step Page Extraction Engine</h3>
-          <p>Combines Mozilla Readability with a CETD (Text Density) engine. Featuring stable DOM quiescence wait and a robust 3-way strategy fallback (Readability → CETD → Fullbody Fallback), it extracts ad-free Markdown from complex SPA pages (up to 5MB) in milliseconds.</p>
+          <p>Combines Mozilla Readability with a CETD (Text Density) engine. Featuring stable DOM quiescence wait and a
+            robust 3-way strategy fallback (Readability → CETD → Fullbody Fallback), it extracts ad-free Markdown from
+            complex SPA pages (up to 5MB) in milliseconds.</p>
         </div>
 
         <div class="feature-card">
           <div class="icon-wrapper">🧠</div>
           <h3>Multi-Mode RAG & Adaptive Pure Chat</h3>
-          <p>Built-in proportional token allocation and budget scaling. Dynamically evaluates target model context windows and automatically switches between Full-context, Segment-level BM25 Retrieve, Summarized Outline, or <b>Pure Chat Mode</b>. Auto-activates pure free chat on blank tabs or system pages, bypassing web noise.</p>
+          <p>Built-in proportional token allocation and budget scaling. Dynamically evaluates target model context
+            windows and automatically switches between Full-context, Segment-level BM25 Retrieve, Summarized Outline, or
+            <b>Pure Chat Mode</b>. Auto-activates pure free chat on blank tabs or system pages, bypassing web noise.
+          </p>
         </div>
 
         <div class="feature-card">
           <div class="icon-wrapper">📊</div>
           <h3>Mermaid Auto-Fix & Fullscreen Zoom</h3>
-          <p>Allows AI to output gorgeous Mermaid flowcharts directly in chat. Features a background self-healing parser (using a local storage event listener) that intercepts syntax/render errors, requests the AI to auto-fix the syntax on-the-fly, and renders it in a full-screen zoomable browser tab.</p>
+          <p>Allows AI to output gorgeous Mermaid flowcharts directly in chat. Features a background self-healing parser
+            (using a local storage event listener) that intercepts syntax/render errors, requests the AI to auto-fix the
+            syntax on-the-fly, and renders it in a full-screen zoomable browser tab.</p>
         </div>
 
         <div class="feature-card">
           <div class="icon-wrapper">🔍</div>
           <h3>Highlight Q&A & Role Awareness</h3>
-          <p>Content script debounces and tracks selection changes, with intelligent node role detection (recognizing whether you highlighted a CODE block, HEADING, or TEXT block). Let AI instantly inherit highlighted context for zero-copy, zero-typing deep dives.</p>
+          <p>Content script debounces and tracks selection changes, with intelligent node role detection (recognizing
+            whether you highlighted a CODE block, HEADING, or TEXT block). Let AI instantly inherit highlighted context
+            for zero-copy, zero-typing deep dives.</p>
         </div>
 
         <div class="feature-card">
           <div class="icon-wrapper">🔄</div>
           <h3>Port-Based Streaming Communication</h3>
-          <p>AI completions execute strictly in the Service Worker to bypass CORS limits. Long-lived Port connections stream incremental deltas, DeepSeek thinking processes (reasoning tokens), and active tool calls directly to the Side Panel, with active keepalives to prevent SW sleep.</p>
+          <p>AI completions execute strictly in the Service Worker to bypass CORS limits. Long-lived Port connections
+            stream incremental deltas, DeepSeek thinking processes (reasoning tokens), and active tool calls directly to
+            the Side Panel, with active keepalives to prevent SW sleep.</p>
         </div>
 
         <div class="feature-card">
           <div class="icon-wrapper">🧭</div>
           <h3>SPA Route Hijacking & Window Guard</h3>
-          <p>Engineered for in-page, refreshless page navigation inside modern SPAs (such as Twitter/X or YouTube) by monkey-patching the HTML5 `history.pushState/replaceState` APIs. Triggers silent webpage re-extractions automatically, with multi-window isolation guards.</p>
+          <p>Engineered for in-page, refreshless page navigation inside modern SPAs (such as Twitter/X or YouTube) by
+            monkey-patching the HTML5 `history.pushState/replaceState` APIs. Triggers silent webpage re-extractions
+            automatically, with multi-window isolation guards.</p>
         </div>
 
         <div class="feature-card">
           <div class="icon-wrapper">🌐</div>
           <h3>Background Feed Title Translation</h3>
-          <p>When subscribing to global English newsletters or Substacks, a Service Worker async background queue automatically translates feed titles into natural Chinese. No manual translation required—absorb international info seamlessly.</p>
+          <p>When subscribing to global English newsletters or Substacks, a Service Worker async background queue
+            automatically translates feed titles into natural Chinese. No manual translation required—absorb
+            international info seamlessly.</p>
         </div>
 
         <div class="feature-card">
           <div class="icon-wrapper">📂</div>
           <h3>Standard OPML Integration</h3>
-          <p>Powered by the modern, high-speed `feedsmith` parser (delivering 4-5x faster parsing benchmarks than unmaintained rss-parser). Seamlessly import or backup OPML 1.0/2.0 standard subscription lists from Feedly, NetNewsWire, or Inoreader.</p>
+          <p>Powered by the modern, high-speed `feedsmith` parser (delivering 4-5x faster parsing benchmarks than
+            unmaintained rss-parser). Seamlessly import or backup OPML 1.0/2.0 standard subscription lists from Feedly,
+            NetNewsWire, or Inoreader.</p>
         </div>
 
         <div class="feature-card">
           <div class="icon-wrapper">🔒</div>
           <h3>Privacy-First Offline IndexedDB</h3>
-          <p>No user accounts, zero cloud trackers, completely offline. Uses high-performance Promise-based `idb` storage to securely save your feeds, read/unread states, and chat histories entirely on your local device.</p>
+          <p>No user accounts, zero cloud trackers, completely offline. Uses high-performance Promise-based `idb`
+            storage to securely save your feeds, read/unread states, and chat histories entirely on your local device.
+          </p>
         </div>
       </div>
     </section>
@@ -305,4 +351,5 @@
     </div>
   </footer>
 </body>
+
 </html>
