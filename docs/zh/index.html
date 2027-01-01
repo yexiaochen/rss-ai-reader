@@ -33,11 +33,8 @@
   <main>
     <section class="hero">
       <img src="../assets/icon.png" alt="RSS AI Reader Icon" class="hero-logo">
-      <!-- <span class="promo-badge">开源文档 & 社区</span> -->
-      <h1>智能 Chrome 侧栏 <br><span>RSS 阅读器 & AI 智能 Copilot</span></h1>
-      <p class="hero-desc">
-        在浏览器侧边栏中聚合 RSS 订阅源。采用 8 步智能正文提取管线，本地流式双向 Port 通信，支持自适应纯聊天、划词选区感知与自动语法纠错的 Mermaid 渲染，让 AI 重塑你的沉浸式阅读体验。
-      </p>
+      <h1>RSS AI Reader<br><span>在 Chrome 侧栏边读边问</span></h1>
+      <p class="hero-desc">在 Chrome 侧栏按分组浏览订阅，把常搜的关键词存为主题。打开原文，选中一段向智能助手提问，下次从历史记录继续。</p>
       <div class="cta-buttons">
         <a href="https://github.com/yexiaochen/rss-ai-reader/releases" class="btn btn-primary">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -46,7 +43,7 @@
             <polyline points="7 10 12 15 17 10" />
             <line x1="12" y1="15" x2="12" y2="3" />
           </svg>
-          下载离线安装包 (.zip)
+          下载扩展安装包 (.zip)
         </a>
         <a href="https://github.com/yexiaochen/rss-ai-reader/issues" class="btn btn-secondary">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -57,6 +54,13 @@
           提交 Bug 或反馈建议
         </a>
       </div>
+      <details class="install-guide">
+        <summary>如何安装或升级</summary>
+        <p>下载 <code>chrome-mv3-prod.zip</code>。打开 <code>chrome://extensions</code>，启用<strong>开发者模式</strong>。</p>
+        <p><strong>首次安装</strong>　解压到可以长期保留的文件夹。点击<strong>加载已解压的扩展程序</strong>，选择包含 <code>manifest.json</code> 的文件夹。</p>
+        <p><strong>升级前</strong>　<a href="https://github.com/yexiaochen/rss-ai-reader/blob/main/README.zh-CN.md#备份与恢复">先保存并校验离线备份</a>。OPML 只保存订阅。保留原 Chrome 个人资料、扩展 ID 和安装目录，将完整新版解压到原目录，在原卡片点击<strong>重新加载</strong>。请勿卸载或清除数据。</p>
+        <p>升级出错时，先另存新数据。v12 数据库请用兼容 v12 的修复版。旧备份不含后续变更，只能恢复到全新个人资料。</p>
+      </details>
     </section>
 
     <section class="carousel-section">
@@ -78,56 +82,50 @@
           <div class="carousel-track" id="carouselTrack">
             <!-- Slide 4 -->
             <div class="carousel-slide">
-              <img src="../assets/slide-4.jpg" alt="RSS 订阅管理与 OPML 导入导出" loading="lazy">
+              <img src="../assets/slide-4.jpg" alt="管理订阅" loading="lazy">
               <div class="carousel-caption">
-                <span class="badge">OPML & Feeds</span>
-                <h4>RSS 订阅源全能管理与 OPML 4-5倍极速迁移</h4>
-                <p>搭载 feedsmith 解析引擎，无缝兼容 Feedly、NetNewsWire 等主流阅读器导入导出</p>
+                <span class="badge">管理订阅</span>
+                <h4>导入 OPML，按需导出选中的订阅源。</h4>
               </div>
             </div>
             <!-- Slide 5 -->
             <div class="carousel-slide">
-              <img src="../assets/slide-5.jpg" alt="文章聚合列表与后台标题翻译" loading="lazy">
+              <img src="../assets/slide-5.jpg" alt="浏览文章" loading="lazy">
               <div class="carousel-caption">
-                <span class="badge">Feed Stream</span>
-                <h4>文章聚合列表与 Service Worker 后台自动标题翻译</h4>
-                <p>无需手翻，异步队列静默将国外优质简报与博客标题转换为流畅中文</p>
+                <span class="badge">浏览文章</span>
+                <h4>中文界面配置 AI 后，可自动翻译非中文文章标题。</h4>
               </div>
             </div>
             <!-- Slide 1 -->
             <div class="carousel-slide">
-              <img src="../assets/slide-1.jpg" alt="智能正文提取与深度解读" loading="lazy">
+              <img src="../assets/slide-1.jpg" alt="快捷指令" loading="lazy">
               <div class="carousel-caption">
-                <span class="badge">AI Copilot</span>
-                <h4>智能正文提取与论文/文章深度解读</h4>
-                <p>自动清洗无用噪音，8步引擎脱水精读，支持快捷指令一键多维解构与 DeepSeek 思维链增量流式输出</p>
+                <span class="badge">快捷指令</span>
+                <h4>提取网页正文，一键总结或解读文章。</h4>
               </div>
             </div>
             <!-- Slide 2 -->
             <div class="carousel-slide">
-              <img src="../assets/slide-2.jpg" alt="划词感知与快捷问答" loading="lazy">
+              <img src="../assets/slide-2.jpg" alt="划词提问" loading="lazy">
               <div class="carousel-caption">
-                <span class="badge">Highlight Q&A</span>
-                <h4>划词选区感知与精准问答</h4>
-                <p>智能高频防抖感应选区角色，自动绑定当前选区进行段落翻译、代码解释与学术阐释</p>
+                <span class="badge">划词提问</span>
+                <h4>选中段落或代码，直接在侧栏提问。</h4>
               </div>
             </div>
             <!-- Slide 3 -->
             <div class="carousel-slide">
-              <img src="../assets/slide-3.jpg" alt="Mermaid 流程图生成与引用回复" loading="lazy">
+              <img src="../assets/slide-3.jpg" alt="图表与引用" loading="lazy">
               <div class="carousel-caption">
-                <span class="badge">Mermaid & Quote</span>
-                <h4>Mermaid 流程图自动纠错与引用回复</h4>
-                <p>内置自研语法自动修复流与高保真全屏缩放，支持多轮对话中针对特定回答精确引用追踪</p>
+                <span class="badge">图表与引用</span>
+                <h4>放大查看 Mermaid 图表，引用回答继续追问。</h4>
               </div>
             </div>
             <!-- Slide 6 -->
             <div class="carousel-slide">
-              <img src="../assets/slide-6.jpg" alt="独立纯聊天随身 Copilot" loading="lazy">
+              <img src="../assets/slide-6.jpg" alt="纯聊天" loading="lazy">
               <div class="carousel-caption">
-                <span class="badge">Pure Chat</span>
-                <h4>空白页与系统页下的自适应纯聊天状态</h4>
-                <p>自动感应无网页上下文场景，零干扰随时发起自由问答与灵感碰撞</p>
+                <span class="badge">纯聊天</span>
+                <h4>在新标签页提问，或手动切换到纯聊天。</h4>
               </div>
             </div>
           </div>
@@ -260,64 +258,96 @@
     </script>
 
     <section>
-      <h2 class="section-title">核心技术亮点</h2>
+      <h2 class="section-title">阅读、查证与设置</h2>
       <div class="features-grid">
         <div class="feature-card">
-          <div class="icon-wrapper">⚡</div>
-          <h3>8步智能正文提取管线</h3>
-          <p>融合 DOM 稳定度检测、Mozilla Readability 与 CETD（文本密度算法）引擎，配备 4 轮 DOM 深度噪点清洗与 3 层降级兜底（含 50 字符质量地板与退避重试）。即便是 5MB 大型的复杂动态单页应用（SPA），也能秒级脱水出零广告、零噪声的高保真 Markdown。</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="icon-wrapper">🧠</div>
-          <h3>多模式 RAG 与自适应纯聊天</h3>
-          <p>内置 Token 预算按需比例分配算法。在发送前自动评估当前模型窗口，在全文、段落检索、大纲提炼和<b>纯聊天模式</b>中无缝切换。在空白页或系统页面下还会自动切入纯聊天状态，摆脱网页噪音，作为你的 AI
-            随身小助理。</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="icon-wrapper">📊</div>
-          <h3>Mermaid 流程图智能纠错与缩放</h3>
-          <p>支持 AI 在对话框直接输出 Mermaid 图表。当渲染遇到语法编译错误时，提供一键 AI 语法修复按钮，自动发送错误上下文调度 AI 自愈重绘，并支持在独立标签页全屏高保真缩放预览。</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="icon-wrapper">🔍</div>
-          <h3>划词快捷对话与角色感知</h3>
-          <p>Content Script 实时监听选区变化并实施高频防抖，自动感应选区角色（代码块/标题/常规文本）。划词后在侧栏输入框上方自动关联选区上下文，配合输入的问题进行精准解答。</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="icon-wrapper">🔄</div>
-          <h3>后台 Port 流式双向通信</h3>
-          <p>AI 调用完全在 Service Worker 中执行，100% 避开 CORS 跨域拦截。基于 Port 长连接将 token 增量、DeepSeek
-            思维链（reasoning）及工具执行状态流式传递给侧栏，并伴有 Keepalive 链路防 SW 休眠。</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="icon-wrapper">🧭</div>
-          <h3>SPA 动态路由追踪与窗口隔离</h3>
-          <p>针对现代前端单页应用（如 Twitter、YouTube 等）页面内无刷新跳转，通过 Monkey-patch 劫持 `history.pushState/replaceState`
-            接口。实现前端路由切换时自动、静默重新提取正文，并利用多窗口隔离防数据污染。</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="icon-wrapper">🌐</div>
-          <h3>AI 异步后台标题翻译</h3>
-          <p>订阅非中文博客或简报时，侧栏后台自动将国外订阅源的文章标题，以异步队列形式静默翻译为地道、优质的中文。无需手动翻译，尽情拥抱全球优质信息源。</p>
+          <div class="icon-wrapper">📰</div>
+          <h3>订阅与阅读</h3>
+          <p>添加 RSS 地址，定时或手动刷新。切换未读和全部文章，点击标题打开原文并标记已读，也可在新标签页打开。</p>
         </div>
 
         <div class="feature-card">
           <div class="icon-wrapper">📂</div>
-          <h3>OPML 标准一键无损互迁</h3>
-          <p>搭载高性能 `feedsmith` 解析器，解析 OPML 1.0/2.0 标准订阅源。相较传统 rss-parser benchmark 性能提升 4-5 倍。可直接将
-            Feedly、NetNewsWire、Inoreader 中的备份订阅源秒级导入或无损导出。</p>
+          <h3>我的分组</h3>
+          <p>在「订阅」中把一个或多个订阅源加入分组。展开分组查看成员，按组浏览、刷新或标为已读。删除分组会保留订阅源。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">🔎</div>
+          <h3>筛选文章</h3>
+          <p>在未读或全部文章中按日期、来源和关键词筛选。选择建议中的订阅源，或按 Enter 添加关键词标签。搜索覆盖来源名、原文标题、译名和链接，不含正文。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">🏷️</div>
+          <h3>我的主题</h3>
+          <p>在文章搜索框输入关键词，选择「生成主题」或按 Ctrl+Enter（Mac 可用 ⌘+Enter）。主题只保存关键词，不保存当前分组和日期。下次从「订阅 → 我的主题」点选即可筛选。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">📦</div>
+          <h3>批量管理与 OPML</h3>
+          <p>导入 OPML 时，嵌套分组会合并为平铺列表。可全选当前可见的订阅源或清空选择，导出所选订阅，或批量删除订阅及其文章。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">🌐</div>
+          <h3>中英文界面与标题翻译</h3>
+          <p>界面支持简体中文和英文。使用中文界面并配置 AI 模型后，后台可将新文章的非中文标题译成简体中文。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">📖</div>
+          <h3>围绕网页提问</h3>
+          <p>用快捷指令总结、提炼、解读或翻译当前网页，也可以选中文字或代码提问。阅读长文时，助手可按问题选取相关段落。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">💬</div>
+          <h3>追问与切换话题</h3>
+          <p>引用回答继续追问，也可开启推荐追问并换一批。清空上下文会保留可见消息。想另起话题可新建对话，想脱离网页可切到纯聊天。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">🕘</div>
+          <h3>找回对话</h3>
+          <p>按标题或消息搜索历史，重命名对话，或多选导出 JSON、删除记录。恢复网页对话时，先看来源标记，确认使用的是当前网页、保存的快照，还是仅有对话记录。可在设置中调整记录保留天数和数量上限。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">🔍</div>
+          <h3>联网查证与来源</h3>
+          <p>扩展根据接口和模型选择 DeepSeek 原生搜索或扩展自带的搜索工具。原生搜索在网页分块阅读时不可用。回答带引用时，可展开来源核对原文。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">📊</div>
+          <h3>查看和修复图表</h3>
+          <p>在对话中查看 Mermaid 流程图和时序图，打开独立标签页缩放查看。遇到语法错误时，可点击修复，让 AI 尝试改写图表代码。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">⚙️</div>
+          <h3>按习惯配置助手</h3>
+          <p>自定义系统提示词和快捷指令，在对话中切换已配置的模型。回答逐步显示。模型支持时可开启思考模式，关闭思考模式后可调整温度。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">🗂️</div>
+          <h3>侧栏与文章保留</h3>
+          <p>可单独启用阅读器或智能助手。两者都启用时，用设置旁的图标切换。最近展示天数只影响列表，文章保留天数和每个订阅源的篇数上限另行设置。</p>
         </div>
 
         <div class="feature-card">
           <div class="icon-wrapper">🔒</div>
-          <h3>本地优先与 IndexedDB 存储</h3>
-          <p>遵循彻底的“本地优先”原则，零云端托管。使用 Promise 包装的高速本地 `idb`（IndexedDB）存储所有订阅配置、数万条文章、聊天历史和 API Key，100% 捍卫数据隐私安全。</p>
+          <h3>本地存储与联网请求</h3>
+          <p>订阅、文章和会话保存在本机。刷新会访问订阅源，AI 功能会向所选服务发送相关内容，联网搜索还会向外部服务发送查询。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">🔑</div>
+          <h3>网页对话权限</h3>
+          <p>用开发者模式加载解压后的正式版也要验证网页对话权限。请先配置 AI 接口，限免期间无需激活，其他时间请在设置中激活许可证。授权服务不可用时，只有已验证且未过期的授权可继续用于网页对话。没有网页权限时仍可用已配置的 AI 接口进行纯聊天。</p>
         </div>
       </div>
     </section>
@@ -326,7 +356,7 @@
   <footer>
     <div>© 2026 RSS AI Reader. 基于 Plasmo & React 19 框架构建。</div>
     <div>
-      <a href="https://github.com/yexiaochen/rss-ai-reader" style="margin-right: 1.5rem;">项目主页 (GitHub)</a>
+      <a href="https://github.com/yexiaochen/rss-ai-reader/blob/main/README.zh-CN.md#快速开始" style="margin-right: 1.5rem;">安装与升级指南</a>
       <a href="https://github.com/yexiaochen/rss-ai-reader/issues">提交问题反馈</a>
     </div>
   </footer>

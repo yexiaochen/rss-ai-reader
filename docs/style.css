@@ -161,6 +161,28 @@ h1 span {
   flex-wrap: wrap;
 }
 
+.install-guide {
+  max-width: 650px;
+  margin: 1.25rem auto 0;
+  font-size: 0.95rem;
+}
+
+.install-guide summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.install-guide p {
+  margin-top: 0.75rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.install-guide a {
+  color: #c084fc;
+  text-underline-offset: 0.2em;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;

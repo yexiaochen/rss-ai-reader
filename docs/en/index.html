@@ -33,12 +33,8 @@
   <main>
     <section class="hero">
       <img src="../assets/icon.png" alt="RSS AI Reader Icon" class="hero-logo">
-      <!-- <span class="promo-badge">Open Source Docs & Community</span> -->
-      <h1>Intelligent Chrome Sidebar <br><span>RSS Reader & AI Copilot</span></h1>
-      <p class="hero-desc">
-        Aggregate subscription feeds right in your browser sidebar. Powered by an 8-step webpage extraction pipeline,
-        adaptive pure chatting, zero-copy highlight Q&A, and self-healing Mermaid diagrams.
-      </p>
+      <h1>RSS AI Reader<br><span>Read and ask in Chrome</span></h1>
+      <p class="hero-desc">Browse feeds by group in Chrome’s side panel and save frequent searches as topics. Open an article, ask AI Copilot about a passage and pick up the conversation later.</p>
       <div class="cta-buttons">
         <a href="https://github.com/yexiaochen/rss-ai-reader/releases" class="btn btn-primary">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -58,6 +54,13 @@
           Feedback & Suggestion
         </a>
       </div>
+      <details class="install-guide">
+        <summary>How to install or upgrade</summary>
+        <p>Download <code>chrome-mv3-prod.zip</code>. Open <code>chrome://extensions</code> and enable <strong>Developer mode</strong>.</p>
+        <p><strong>First install</strong> — Unzip the files into a folder you can keep. Click <strong>Load unpacked</strong> and select the folder containing <code>manifest.json</code>.</p>
+        <p><strong>Before upgrading</strong> — <a href="https://github.com/yexiaochen/rss-ai-reader/blob/main/README.md#backup-and-recovery">Save and verify an offline backup</a>. OPML saves subscriptions only. Keep the original Chrome profile, extension ID and folder. Unzip the full new package there and click <strong>Reload</strong> on the same card. Do not uninstall or clear data.</p>
+        <p>If the upgrade fails, save a separate copy of the new data. Use a v12-compatible fix for a v12 database. An older backup cannot recover later changes. Restore only into a fresh profile.</p>
+      </details>
     </section>
 
     <section class="carousel-section">
@@ -79,60 +82,50 @@
           <div class="carousel-track" id="carouselTrack">
             <!-- Slide 4 -->
             <div class="carousel-slide">
-              <img src="../assets/slide-4.jpg" alt="Feed Management & OPML Import/Export" loading="lazy">
+              <img src="../assets/slide-4.jpg" alt="Manage subscriptions" loading="lazy">
               <div class="carousel-caption">
-                <span class="badge">OPML & Feeds</span>
-                <h4>Full Feed Management & 4-5x Faster OPML Migration</h4>
-                <p>Powered by the feedsmith parser to seamlessly import or backup feeds from Feedly or NetNewsWire.</p>
+                <span class="badge">Manage subscriptions</span>
+                <h4>Import OPML and export selected feeds.</h4>
               </div>
             </div>
             <!-- Slide 5 -->
             <div class="carousel-slide">
-              <img src="../assets/slide-5.jpg" alt="Article Stream & Feed Translation" loading="lazy">
+              <img src="../assets/slide-5.jpg" alt="Browse articles" loading="lazy">
               <div class="carousel-caption">
-                <span class="badge">Feed Stream</span>
-                <h4>Aggregate Article Stream & Background Feed Translation</h4>
-                <p>Service Worker async queue quietly translates international feed titles into natural localized text.
-                </p>
+                <span class="badge">Browse articles</span>
+                <h4>With AI configured, the Chinese interface can translate article titles into Chinese.</h4>
               </div>
             </div>
             <!-- Slide 1 -->
             <div class="carousel-slide">
-              <img src="../assets/slide-1.jpg" alt="Smart Extraction & Deep Explanation" loading="lazy">
+              <img src="../assets/slide-1.jpg" alt="Quick actions" loading="lazy">
               <div class="carousel-caption">
-                <span class="badge">AI Copilot</span>
-                <h4>Smart Article Extraction & Deep Paper Breakdown</h4>
-                <p>8-step engine strips web noise, delivering instant multi-layer summaries with DeepSeek reasoning
-                  streams.</p>
+                <span class="badge">Quick actions</span>
+                <h4>Extract page text and request a summary or explanation.</h4>
               </div>
             </div>
             <!-- Slide 2 -->
             <div class="carousel-slide">
-              <img src="../assets/slide-2.jpg" alt="Highlight Q&A & Context Perception" loading="lazy">
+              <img src="../assets/slide-2.jpg" alt="Ask about a selection" loading="lazy">
               <div class="carousel-caption">
-                <span class="badge">Highlight Q&A</span>
-                <h4>Selection Awareness & Zero-Copy Quick Actions</h4>
-                <p>Debounces selection changes, auto-detects element roles for zero-copy explanation and translation.
-                </p>
+                <span class="badge">Ask about a selection</span>
+                <h4>Highlight text or code and ask about it in the side panel.</h4>
               </div>
             </div>
             <!-- Slide 3 -->
             <div class="carousel-slide">
-              <img src="../assets/slide-3.jpg" alt="Mermaid Flowcharts & Quote Reply" loading="lazy">
+              <img src="../assets/slide-3.jpg" alt="Diagrams and quotes" loading="lazy">
               <div class="carousel-caption">
-                <span class="badge">Mermaid & Quote</span>
-                <h4>Mermaid Auto-Fix Flowchart & Precision Quote Replies</h4>
-                <p>Self-healing syntax error parser with full-screen zoom, plus multi-turn quote reply tracking.</p>
+                <span class="badge">Diagrams and quotes</span>
+                <h4>Zoom in on Mermaid diagrams or quote a reply to follow up.</h4>
               </div>
             </div>
             <!-- Slide 6 -->
             <div class="carousel-slide">
-              <img src="../assets/slide-6.jpg" alt="Adaptive Pure Chat Copilot" loading="lazy">
+              <img src="../assets/slide-6.jpg" alt="Pure chat" loading="lazy">
               <div class="carousel-caption">
-                <span class="badge">Pure Chat</span>
-                <h4>Adaptive Pure Chat Mode on Blank & System Pages</h4>
-                <p>Automatically detects non-web context to switch into a lightweight, distraction-free AI assistant.
-                </p>
+                <span class="badge">Pure chat</span>
+                <h4>Ask on a new tab or switch to pure chat manually.</h4>
               </div>
             </div>
           </div>
@@ -265,73 +258,96 @@
     </script>
 
     <section>
-      <h2 class="section-title">Key Engineering Highlights</h2>
+      <h2 class="section-title">Reading, research and settings</h2>
       <div class="features-grid">
         <div class="feature-card">
-          <div class="icon-wrapper">⚡</div>
-          <h3>8-Step Page Extraction Engine</h3>
-          <p>Combines DOM quiescence tracking, Mozilla Readability, and a CETD text-density engine. Featuring 4-round DOM noise cleaning, 50-char quality floor gating, and a 3-way fallback (Readability → CETD → Fullbody), it extracts ad-free Markdown from complex SPA pages (up to 5MB) in milliseconds.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="icon-wrapper">🧠</div>
-          <h3>Multi-Mode RAG & Adaptive Pure Chat</h3>
-          <p>Built-in proportional token allocation and budget scaling. Dynamically evaluates target model context
-            windows and automatically switches between Full-context, Segment-level BM25 Retrieve, Summarized Outline, or
-            <b>Pure Chat Mode</b>. Auto-activates pure free chat on blank tabs or system pages, bypassing web noise.
-          </p>
-        </div>
-
-        <div class="feature-card">
-          <div class="icon-wrapper">📊</div>
-          <h3>Mermaid Auto-Fix & Fullscreen Zoom</h3>
-          <p>Allows AI to output Mermaid flowcharts directly in chat. When syntax rendering errors occur, click the fix button to trigger an AI repair flow that resolves syntax errors, with high-fidelity full-screen zoom in a separate tab.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="icon-wrapper">🔍</div>
-          <h3>Highlight Q&A & Role Awareness</h3>
-          <p>Content script debounces and tracks selection changes with node role detection (recognizing CODE, HEADING, or TEXT blocks), automatically binding selected text as context above the chat input.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="icon-wrapper">🔄</div>
-          <h3>Port-Based Streaming Communication</h3>
-          <p>AI completions execute strictly in the Service Worker to bypass CORS limits. Long-lived Port connections
-            stream incremental deltas, DeepSeek thinking processes (reasoning tokens), and active tool calls directly to
-            the Side Panel, with active keepalives to prevent SW sleep.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="icon-wrapper">🧭</div>
-          <h3>SPA Route Hijacking & Window Guard</h3>
-          <p>Engineered for in-page, refreshless page navigation inside modern SPAs (such as Twitter/X or YouTube) by
-            monkey-patching the HTML5 `history.pushState/replaceState` APIs. Triggers silent webpage re-extractions
-            automatically, with multi-window isolation guards.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="icon-wrapper">🌐</div>
-          <h3>Background Feed Title Translation</h3>
-          <p>When subscribing to global English newsletters or Substacks, a Service Worker async background queue
-            automatically translates feed titles into natural Chinese. No manual translation required—absorb
-            international info seamlessly.</p>
+          <div class="icon-wrapper">📰</div>
+          <h3>Follow your feeds</h3>
+          <p>Add an RSS URL and refresh on a schedule or on demand. Browse unread or all articles. Click an article to open it and mark it as read, or use the new-tab button.</p>
         </div>
 
         <div class="feature-card">
           <div class="icon-wrapper">📂</div>
-          <h3>Standard OPML Integration</h3>
-          <p>Powered by the modern, high-speed `feedsmith` parser (delivering 4-5x faster parsing benchmarks than
-            unmaintained rss-parser). Seamlessly import or backup OPML 1.0/2.0 standard subscription lists from Feedly,
-            NetNewsWire, or Inoreader.</p>
+          <h3>My groups</h3>
+          <p>In Feeds, add one or more feeds to a group. Expand it to see its members. Browse, refresh or mark the group as read. Deleting a group keeps its feeds.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">🔎</div>
+          <h3>Filter articles</h3>
+          <p>Filter unread or all articles by date, feed and keyword. Pick a suggested feed or press Enter to add a keyword tag. Search covers feed names, original and translated titles, and URLs. It excludes article bodies.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">🏷️</div>
+          <h3>My topics</h3>
+          <p>Type a keyword in article search and choose Create topic or press Ctrl+Enter (⌘+Enter also works on Mac). Topics save the keyword only. Group and date filters stay separate. Reapply a topic from Feeds → My topics.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">📦</div>
+          <h3>Manage feeds in bulk</h3>
+          <p>Import OPML as a flat list without nested folders. Select all visible feeds or clear the selection. Export selected feeds or delete them along with their articles.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">🌐</div>
+          <h3>Language and title translation</h3>
+          <p>Choose English or Simplified Chinese. With the Chinese interface and an AI model configured, new article titles in other languages can be translated into Simplified Chinese in the background.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">📖</div>
+          <h3>Ask about a page</h3>
+          <p>Use shortcuts to summarize, extract key points, explain or translate the current page. Ask about selected text or code. For long articles, the assistant can select passages relevant to your question.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">💬</div>
+          <h3>Follow up or change topics</h3>
+          <p>Quote a reply or enable and refresh suggested questions. Reset context to keep messages visible, start a new chat for a different topic, or switch to pure chat to leave the page out.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">🕘</div>
+          <h3>Find past chats</h3>
+          <p>Search titles and messages, rename chats, or select several to export as JSON or delete. When reopening a page chat, check the source label for a live page, a saved snapshot or a transcript only. Set retention days and the chat limit in Settings.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">🔍</div>
+          <h3>Search and check sources</h3>
+          <p>The endpoint and model determine whether chat uses DeepSeek’s native search or the extension’s search tools. Native search is unavailable in chunked page mode. Expand sources to check cited answers.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">📊</div>
+          <h3>Inspect and repair diagrams</h3>
+          <p>View Mermaid flowcharts and sequence diagrams in chat, or zoom in on a separate tab. If rendering fails with a syntax error, request an AI repair.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">⚙️</div>
+          <h3>Customize your assistant</h3>
+          <p>Edit the system prompt and shortcuts. Switch models in chat and read replies as they stream. Enable thinking where supported, or turn it off to adjust temperature.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">🗂️</div>
+          <h3>Sidebar and article retention</h3>
+          <p>Enable Reader, AI Copilot or both. When both are enabled, use the icon next to Settings to switch. Limit recent days in the list separately from retention days and the article cap per feed.</p>
         </div>
 
         <div class="feature-card">
           <div class="icon-wrapper">🔒</div>
-          <h3>Privacy-First Offline IndexedDB</h3>
-          <p>No user accounts, zero cloud trackers, completely offline. Uses high-performance Promise-based `idb`
-            storage to securely save your feeds, read/unread states, and chat histories entirely on your local device.
-          </p>
+          <h3>Local storage and network requests</h3>
+          <p>Feeds, articles and chats are stored on your device. Refreshing contacts feed publishers. AI features send relevant content to your provider, and web searches send queries to external services.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon-wrapper">🔑</div>
+          <h3>Page chat access</h3>
+          <p>Loading the release ZIP in Developer mode still requires a page access check. Configure your AI endpoint, then activate your license in Settings unless a free promotion is running. If the licensing service is unavailable, page chat works only while a verified grant remains valid. Pure chat still works with your AI endpoint.</p>
         </div>
       </div>
     </section>
@@ -340,7 +356,7 @@
   <footer>
     <div>© 2026 RSS AI Reader. Built on Plasmo & React 19.</div>
     <div>
-      <a href="https://github.com/yexiaochen/rss-ai-reader" style="margin-right: 1.5rem;">GitHub Repo</a>
+      <a href="https://github.com/yexiaochen/rss-ai-reader/blob/main/README.md#quick-start" style="margin-right: 1.5rem;">Installation and upgrade guide</a>
       <a href="https://github.com/yexiaochen/rss-ai-reader/issues">Report Issue</a>
     </div>
   </footer>

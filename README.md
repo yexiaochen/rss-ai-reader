@@ -1,97 +1,100 @@
-# RSS AI Reader
+<p align="center">
+  <img src="./docs/assets/icon.png" alt="RSS AI Reader Logo" width="128" height="128">
+</p>
 
-> **[简体中文](./README.zh-CN.md)** | **[Official Landing Page](https://yexiaochen.github.io/rss-ai-reader/)**
+<h1 align="center">RSS AI Reader</h1>
 
-RSS AI Reader is an intelligent Chrome Side Panel RSS reader built on top of **Plasmo** and **React 19**. It features seamless integration with Large Language Models (LLMs) to provide privacy-first high-fidelity webpage content extraction, adaptive RAG slicing, and contextual sidebar chat.
+<p align="center">
+  <strong>Browse feeds by group in Chrome’s side panel and save frequent searches as topics. Open an article, ask AI Copilot about a passage and pick up the conversation later.</strong>
+</p>
 
----
+<p align="center">
+  <a href="https://developer.chrome.com/docs/extensions/mv3/intro/"><img src="https://img.shields.io/badge/Manifest-V3-blue.svg" alt="Manifest V3"></a>
+  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19-61dafb.svg" alt="React 19"></a>
+  <a href="https://www.plasmo.com/"><img src="https://img.shields.io/badge/Framework-Plasmo-purple.svg" alt="Plasmo"></a>
+  <a href="https://deepseek.com/"><img src="https://img.shields.io/badge/AI-DeepSeek_Integrated-0052cc.svg" alt="DeepSeek"></a>
+</p>
 
-## Technical Features & Highlights (3x3 Matrix)
-
-### ⚡ 1. 8-Step Page Extraction Engine
-Designed for modern dynamic Single Page Applications (SPAs) with complex DOM trees, our custom **8-step page extraction pipeline** provides:
-- **DOM Quiescence Tracking**: Automatically detects rendering stability using MutationObserver and SPA framework markers (Vue/React/Nuxt/Next.js).
-- **Mozilla Readability & CETD Scoring**: Combines into a 3-way fallback strategy (Readability → CETD → Fullbody Fallback) with a 50-character quality floor gate.
-- **4-Round Path-Mapped Noise Cleaning & Retries**: Cleans hidden nodes, semantic tags, and popups (while preserving comment systems like Giscus/Disqus), backed by exponential-backoff crash recovery and a 5MB DOM safety safeguard.
-
-### 🧠 2. Proportional Token Budgeting & Adaptive Pure Chat
-Features a custom **proportional token allocation and scaling algorithm**, coupled with a dual-track pure chat mode:
-- **Adaptive RAG Mode**: Dynamically checks the model's active context window (e.g. DeepSeek V4's 1M tokens) and intelligently scales between "Full Context", "BM25 Retrieved Chunks", and "Summarized Outline" to prevent context overflow and redundant API costs.
-- **On-Demand Pure Chat**: Auto-activates pure free chat on blank tabs or system pages (`chrome://`, `about:blank`), and supports manual switching to "None" context to use the sidebar as a generic AI writing assistant.
-
-### 🔍 3. Highlight Q&A & DOM Role Awareness
-The Content Script actively monitors mouse highlights and selection changes on the host page to enable seamless **Highlight Selection Dialogues**:
-- Integrates high-frequency debouncing and detects node roles (such as **CODE blocks**, **HEADINGs**, or standard **TEXT** paragraphs).
-- A selection badge automatically appears above the chat input in real time when text is selected, automatically attaching it into the prompt context when sending (or click to clear).
-
-### 📊 4. Mermaid Diagram Auto-Fix & Fullscreen Rendering (Mermaid Auto-Fix & View)
-Renders Mermaid flowcharts, sequential diagrams, and mindmaps directly within the chat bubble:
-- **AI Syntax Self-Healing**: When rendering faults occur in Mermaid diagrams, click the fix button on the error container to trigger an AI repair flow that quietly resolves syntax errors and re-renders the diagram.
-- Supports single-click fullscreen high-fidelity zoom inside a separate browser tab.
-
-### 🔄 5. SW Port-Based Streaming Communication
-All LLM API calls are executed strictly within the **Service Worker (SW) background process** to 100% bypass CORS cross-origin blocks:
-- Employs the **chrome.runtime.Port connection protocol** to push incremental token streams to the Side Panel.
-- Fully parses and renders **DeepSeek Reasoning (thinking) tokens** alongside stream-rendered tool invocations (Tool Calling, such as `search_page`, `get_section_by_heading`).
-- Integrates keepalive heartbeats to prevent Chrome from aggressively putting the Service Worker to sleep during prolonged AI thinking phases.
-
-### 🧭 6. SPA Route Hijacking & Window Guard
-Overcomes the common pitfall where standard browser extensions fail to detect in-page navigation or re-extract content inside modern SPAs:
-- Monkey-patches HTML5 `history.pushState` and `history.replaceState` and listens to `popstate` to instantly detect client-side navigation (like Twitter/X, YouTube, Medium) and trigger instant, silent webpage re-extractions.
-- Integrates multi-window isolation guards via `hostWindowIdRef` to prevent state bleeding across multiple open browser windows.
-
-### 🌐 7. Async Background Title Translation
-If you subscribe to global newsletters or Substacks:
-- A Service Worker background queue quietly translates non-Chinese feed titles into elegant, contextually accurate Chinese in an asynchronous pipeline, reducing information cognitive load without blocking your browsing.
-
-### 📂 8. Standard OPML Integration via Feedsmith
-Utilizes the high-performance `feedsmith` parser (achieving **4-5x faster** parsing benchmarks than the legacy `rss-parser`). Easily import and export OPML 1.0/2.0 standard subscription lists from Feedly, NetNewsWire, or Inoreader with zero loss.
-
-### 🔒 9. Privacy-First Local IndexedDB Architecture (Privacy-First Offline Storage)
-- Zero cloud servers, no account registrations required, completely offline-first.
-- All subscription sources, article details, read/unread states, chat history, and API configurations are saved in your local **IndexedDB** database (encapsulated using high-performance Promise-based `idb`), ensuring complete ownership of your personal data.
+<p align="center">
+  <strong>[ <a href="./README.zh-CN.md">简体中文</a> ]</strong> |
+  <strong>[ <a href="https://yexiaochen.github.io/rss-ai-reader/">Official Landing Page</a> ]</strong> |
+  <strong>[ <a href="#quick-start">Quick start</a> ]</strong>
+</p>
 
 ---
 
-## 🚀 Quick Start Guide
+## Screenshots
 
-### Step 1: Configure Your AI Connection
-1. Click the **`Gear`** (Settings) icon in the top-right corner of the sidebar to open the Settings panel.
-2. In the **`AI API Configuration`** section, fill in the following:
-   - **API Endpoint Url**: Enter your LLM base address (e.g. DeepSeek official API: `https://api.deepseek.com/v1`).
-   - **API Key**: Paste your secret key.
-   - Click **`Test Connection`** to run an instant handshake. A green badge indicates success.
-   - Click **`Fetch Models`** to automatically retrieve all models available under your Key, then select your desired model from the dropdown.
-3. Click the **`Save Config`** button in the top-right corner.
+| Browse articles | Quick actions |
+| :---: | :---: |
+| <img src="./docs/assets/slide-5.jpg" width="100%" alt="RSS Aggregation Stream"> | <img src="./docs/assets/slide-1.jpg" width="100%" alt="Page Extraction & Summarization"> |
+| With AI configured, the Chinese interface can translate article titles into Chinese. | Extract page text and request a summary or explanation. |
 
-### Step 2: Subscribe to RSS Feeds
-1. In the main sidebar header navigation, select the **`Feeds`** sub-tab under the **`RSS`** tab.
-2. Click **`Subscribe Feed`** to expand the feed subscription panel:
-   - **Single Feed**: Paste your target RSS feed URL (e.g. `https://www.tmtpost.com/rss.xml`), and click **`Subscribe`**.
-   - **Bulk Import**: Expand the **`Import OPML`** section, click **`Import OPML File`**, and select your `.opml` backup file to import all feeds at once.
-3. Return to the main list (click **`Unread`** or **`All`**), and click the **`Refresh All`** button to load the latest articles.
-
-### Step 3: Fast Page Navigation & Deep AI Chat (Core Interaction Flow)
-1. **Host Page Navigation**: Click any article card in your RSS list. The extension automatically **navigates your active browser tab to the article's original link** and marks the item as read in the sidebar.
-2. **Silent Web Extraction**: Click the module toggle button in the sidebar header to switch from **`RSS`** to **`Chat`**. When the sidebar detects you are viewing the newly navigated article page, the Content Script immediately starts the **8-step extraction pipeline** in the background, making the pure Markdown context ready for chat.
-3. **One-Click Quick Actions**: At the top of the Chat panel, click any built-in action shortcut (**`Summarize`**, **`Outline`**, **`Explain`**, **`Translate`**). The AI instantly compiles an summary and comment above the text.
-4. **Seamless Highlight & Selection Q&A**: When reading any article or browsing any webpage, simply **highlight any code snippet, technical term, or paragraph** with your mouse. A **[Selection] badge** will automatically appear above the chat input. The highlighted text is automatically attached as context when you send a prompt (or click the badge to clear it), enabling precise Q&A on your selection!
-5. **Flexible Free Chatting**: When you are on a blank tab, New Tab, or a `chrome://` system page, the sidepanel automatically activates **"Pure Chat Mode"** so you can talk with the AI freely. In standard web contexts, you can also toggle the Context Mode selector below the input to **"None"** to initiate a clean, unrestricted conversation.
+| Ask about a selection | Diagrams and quotes |
+| :---: | :---: |
+| <img src="./docs/assets/slide-2.jpg" width="100%" alt="Highlight Context Dialogues"> | <img src="./docs/assets/slide-3.jpg" width="100%" alt="Mermaid diagram"> |
+| Highlight text or code and ask about it in the side panel. | Zoom in on Mermaid diagrams or quote a reply to follow up. |
 
 ---
 
-## 🛠️ Contribution & Development
+## Quick start
 
-This repository hosts public documentation and website assets for GitHub Pages.
+1. Download `chrome-mv3-prod.zip` from [Releases](https://github.com/yexiaochen/rss-ai-reader/releases). Open `chrome://extensions` and enable **Developer mode**.
+   - **First install** — Unzip the files into a folder you can keep. Click **Load unpacked** and select the folder containing `manifest.json`.
+   - **Upgrade** — [Back up and verify your data first](#backup-and-recovery). Keep the original Chrome profile, extension ID and folder. Then unpack the full new ZIP over that folder and click **Reload** on the same card. Do not uninstall, clear data or load a second folder.
+2. Click the extension icon to open the side panel. In Reader, open **Feeds**, add a feed URL or import an OPML file, then refresh the list. **RSS reading works without AI setup.**
+3. For AI features, open Settings, enter a compatible API endpoint (such as `https://api.deepseek.com/v1`) and API key, then click **Test Connection**. Use **Fetch Models** or add a model manually. Select a model and click **Save Config**.
+4. Open an article and click **AI Copilot** next to Settings. Check that page access is enabled. Once the text is ready, request a summary or highlight a passage and ask a question. Click the character-count badge to clear the selection.
 
-1. **Build Requirements** (for core developers working with private codebase):
-   - Uses **enpm** as the required package manager.
-   - Install dependencies: `enpm install`
-   - Run in development (HMR active): `enpm run dev`
-   - Build for production production package: `enpm run build`
-2. **Feedback & Reports**:
-   - Encountered any bugs or have feature suggestions? Feel free to submit an issue via the [Issues Page](https://github.com/yexiaochen/rss-ai-reader/issues).
+## Backup and recovery
 
-## License
+OPML saves subscriptions only. The offline tool backs up the reader database (v7 or v12), including articles, read state, saved chats and local settings. Finish any work in progress. Keep your backup private because settings can include saved keys. Keep the passphrase separately.
 
-This public repository (including docs, release notes, and static page sources) is licensed under the **[MIT License](./LICENSE)**. The core application codebase remains private.
+1. **Enter recovery mode before upgrading.** Keep a copy of the old extension files and note the profile, folder and extension ID shown in Developer mode. Close the side panel. Unpack the trusted new ZIP elsewhere. If it lacks `recovery/`, stop. Copy only that folder into the original extension folder. Then **copy** `recovery/manifest.json` over the original top-level `manifest.json`. Click **Reload** on the original card. Check that it says **RSS AI Reader Recovery** and the ID is unchanged.
+2. **Save and check.** Open **Details → Extension options**. Enter a strong passphrase of at least 12 characters and choose **Save backup**. Select the downloaded file, re-enter the passphrase and choose **Compare with current data**. Wait for **Verified** and check the counts. Only then install the full ZIP as described above. Check feeds, unread and all articles, chat history and settings.
+3. **If the upgrade fails**, stop using the reader. Keep the original profile. Repeat steps 1–2 to save a separate copy of the current data. For a v12 database, reload a verified v12-compatible fix in the same folder. Never force a downgrade or load a v7 reader on v12. A v7 backup cannot recover later changes. The two copies do not merge.
+4. **To recover a separate copy**, leave the recovery manifest in place and close the original profile. In a fresh Chrome profile, enable Developer mode and load the same original root folder. Check the ID. In Extension options, select your own file, enter the passphrase and choose **Restore into empty profile**. Confirm and wait for **Restored and verified**. Install the full compatible ZIP at the original path and reload. A restored v7 copy can upgrade to v12. Before returning to the original profile, check that the installed reader supports its database.
+
+If the ID differs, verification fails or storage runs out, stop. Preserve the original files and profile. A failed restore can leave a partial copy in the new profile. Retry only in another fresh profile. Never share the backup or passphrase.
+
+## Features
+
+### RSS reading
+
+- **Follow your feeds** — Add an RSS URL and refresh on a schedule or on demand. Browse unread or all articles. Click an article to open it and mark it as read, or use the new-tab button.
+- **My groups** — In Feeds, add one or more feeds to a group. Expand it to see its members. Browse, refresh or mark the group as read. Deleting a group keeps its feeds.
+- **Filter articles** — Filter unread or all articles by date, feed and keyword. Pick a suggested feed or press Enter to add a keyword tag. Search covers feed names, original and translated titles, and URLs. It excludes article bodies.
+- **My topics** — Type a keyword in article search and choose Create topic or press Ctrl+Enter (⌘+Enter also works on Mac). Topics save the keyword only. Group and date filters stay separate. Reapply a topic from Feeds → My topics.
+- **Manage feeds in bulk** — Import OPML as a flat list without nested folders. Select all visible feeds or clear the selection. Export selected feeds or delete them along with their articles.
+- **Language and title translation** — Choose English or Simplified Chinese. With the Chinese interface and an AI model configured, new article titles in other languages can be translated into Simplified Chinese in the background.
+
+### AI and web research
+
+- **Ask about a page** — Use shortcuts to summarize, extract key points, explain or translate the current page. Ask about selected text or code. For long articles, the assistant can select passages relevant to your question.
+- **Follow up or change topics** — Quote a reply or enable and refresh suggested questions. Reset context to keep messages visible, start a new chat for a different topic, or switch to pure chat to leave the page out.
+- **Find past chats** — Search titles and messages, rename chats, or select several to export as JSON or delete. When reopening a page chat, check the source label for a live page, a saved snapshot or a transcript only. Set retention days and the chat limit in Settings.
+- **Search and check sources** — The endpoint and model determine whether chat uses DeepSeek’s native search or the extension’s search tools. Native search is unavailable in chunked page mode. Expand sources to check cited answers.
+- **Inspect and repair diagrams** — View Mermaid flowcharts and sequence diagrams in chat, or zoom in on a separate tab. If rendering fails with a syntax error, request an AI repair.
+
+### Settings and access
+
+- **Customize your assistant** — Edit the system prompt and shortcuts. Switch models in chat and read replies as they stream. Enable thinking where supported, or turn it off to adjust temperature.
+- **Sidebar and article retention** — Enable Reader, AI Copilot or both. When both are enabled, use the icon next to Settings to switch. Limit recent days in the list separately from retention days and the article cap per feed.
+- **Local storage and network requests** — Feeds, articles and chats are stored on your device. Refreshing contacts feed publishers. AI features send relevant content to your provider, and web searches send queries to external services.
+- **Page chat access** — Loading the release ZIP in Developer mode still requires a page access check. Configure your AI endpoint, then activate your license in Settings unless a free promotion is running. If the licensing service is unavailable, page chat works only while a verified grant remains valid. Pure chat still works with your AI endpoint.
+
+## Usage notes
+
+- **Combined search** matches any selected feed and all keyword tags. Remove a tag to drop that condition.
+- **Page context** is extracted in stages. Depending on the context budget, the assistant receives the full text or an outline with relevant passages. Dynamic or restricted pages may be incomplete. A snapshot reflects the page when saved and may contain only part of it.
+- **Chat retention** defaults to 30 days and 100 conversations. Adjust both limits under Chat history in Settings. Daily cleanup skips favorites. Clearing history also affects chats outside the search results. Export important chats first.
+- **Web research** uses server-side search for supported models on DeepSeek’s official endpoint in full-text or pure chat mode. Other models or third-party endpoints use the extension’s `web_search` and `read_webpage` tools and require tool calling support. Searches, further reading and citations depend on the response.
+- **Data and access**. IndexedDB stores feeds, articles, read status and chats. Settings, including the API key, use `chrome.storage.local`. AI requests can include questions, chat history, page text, selections or titles for translation. Access checks send a device fingerprint and a license hash (if configured) to the licensing service. Review the relevant providers’ data policies before use.
+
+## Technical overview
+
+The extension uses Manifest V3, Plasmo and React 19. A content script tracks page navigation and selections. The service worker streams replies, available reasoning output and tool progress to the side panel over a Chrome Port. Batch deletion removes feeds and their articles in one IndexedDB transaction.
+
+## Feedback
+
+This repository hosts documentation, the website and releases. The extension source is private. Report problems in [Issues](https://github.com/yexiaochen/rss-ai-reader/issues) with your version and reproduction steps. Remove keys and private content first.
