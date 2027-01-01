@@ -7,6 +7,8 @@ assignees: ''
 
 ---
 
+> **Before posting:** Issues are public. Remove API keys, license keys, email addresses, private page or chat content and sensitive URLs.
+
 **1. Is your feature request related to a problem? Please describe.**
 A clear and concise description of what the problem is. Ex. "I'm always frustrated when..."
 

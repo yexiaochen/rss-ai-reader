@@ -58,7 +58,7 @@
         <summary>How to install or upgrade</summary>
         <p>Download <code>chrome-mv3-prod.zip</code>. Open <code>chrome://extensions</code> and enable <strong>Developer mode</strong>.</p>
         <p><strong>First install</strong> — Unzip the files into a folder you can keep. Click <strong>Load unpacked</strong> and select the folder containing <code>manifest.json</code>.</p>
-        <p><strong>Before upgrading</strong> — <a href="https://github.com/yexiaochen/rss-ai-reader/blob/main/README.md#backup-and-recovery">Save and verify an offline backup</a>. OPML saves subscriptions only. Keep the original Chrome profile, extension ID and folder. Unzip the full new package there and click <strong>Reload</strong> on the same card. Do not uninstall or clear data.</p>
+        <p><strong>Before upgrading</strong> — follow the <a href="https://github.com/yexiaochen/rss-ai-reader/blob/main/README.md#backup-and-recovery">installation and upgrade guide</a> to enable the recovery manifest, then save and verify an offline backup. OPML saves subscriptions only. Keep the original Chrome profile, extension ID and folder. After the backup is verified, unzip the full new package there and click <strong>Reload</strong> on the same card. Do not uninstall or clear data.</p>
         <p>If the upgrade fails, save a separate copy of the new data. Use a v12-compatible fix for a v12 database. An older backup cannot recover later changes. Restore only into a fresh profile.</p>
       </details>
     </section>
@@ -93,7 +93,7 @@
               <img src="../assets/slide-5.jpg" alt="Browse articles" loading="lazy">
               <div class="carousel-caption">
                 <span class="badge">Browse articles</span>
-                <h4>With AI configured, the Chinese interface can translate article titles into Chinese.</h4>
+                <h4>With AI configured, the Chinese interface translates new foreign-language article titles into Chinese automatically.</h4>
               </div>
             </div>
             <!-- Slide 1 -->
@@ -293,7 +293,7 @@
         <div class="feature-card">
           <div class="icon-wrapper">🌐</div>
           <h3>Language and title translation</h3>
-          <p>Choose English or Simplified Chinese. With the Chinese interface and an AI model configured, new article titles in other languages can be translated into Simplified Chinese in the background.</p>
+          <p>Choose English or Simplified Chinese. With the Chinese interface and an AI model configured, new foreign-language article titles are translated into Simplified Chinese automatically in the background (no separate toggle; switch the interface to English or clear the AI configuration to stop).</p>
         </div>
 
         <div class="feature-card">
@@ -305,7 +305,7 @@
         <div class="feature-card">
           <div class="icon-wrapper">💬</div>
           <h3>Follow up or change topics</h3>
-          <p>Quote a reply or enable and refresh suggested questions. Reset context to keep messages visible, start a new chat for a different topic, or switch to pure chat to leave the page out.</p>
+          <p>Quote a reply to follow up. Suggested questions are generated automatically after page-mode answers; they are on by default, can be turned off in Settings, and can be refreshed in chat. Reset context to keep messages visible, start a new chat for a different topic, or switch to pure chat to leave the page out.</p>
         </div>
 
         <div class="feature-card">
@@ -341,13 +341,13 @@
         <div class="feature-card">
           <div class="icon-wrapper">🔒</div>
           <h3>Local storage and network requests</h3>
-          <p>Feeds, articles and chats are stored on your device. Refreshing contacts feed publishers. AI features send relevant content to your provider, and web searches send queries to external services.</p>
+          <p>Feeds, articles and chats are stored on your device. Refreshing contacts feed publishers. AI features send relevant content to the service you choose, including automatic title translation and suggested questions in page mode. Web searches send queries to external services. Page access checks send a device fingerprint hash and a license hash (empty if not activated) to the licensing service. See the <a href="../privacy/">Privacy Policy</a> for all recipients, retention and deletion.</p>
         </div>
 
         <div class="feature-card">
           <div class="icon-wrapper">🔑</div>
           <h3>Page chat access</h3>
-          <p>Loading the release ZIP in Developer mode still requires a page access check. Configure your AI endpoint, then activate your license in Settings unless a free promotion is running. If the licensing service is unavailable, page chat works only while a verified grant remains valid. Pure chat still works with your AI endpoint.</p>
+          <p>Loading the release ZIP in Developer mode still requires a page access check. Configure your AI endpoint; a free promotion needs no activation, otherwise enter a license key you have obtained in Settings. When the side panel opens without a valid cached decision, the extension automatically checks the licensing service, sending a device fingerprint hash and a license hash (empty if not activated). If the licensing service is unavailable, page chat works only while a verified grant remains valid. Pure chat still works with your AI endpoint.</p>
         </div>
       </div>
     </section>
@@ -356,6 +356,7 @@
   <footer>
     <div>© 2026 RSS AI Reader. Built on Plasmo & React 19.</div>
     <div>
+      <a href="../privacy/" style="margin-right: 1.5rem;">Privacy Policy</a>
       <a href="https://github.com/yexiaochen/rss-ai-reader/blob/main/README.md#quick-start" style="margin-right: 1.5rem;">Installation and upgrade guide</a>
       <a href="https://github.com/yexiaochen/rss-ai-reader/issues">Report Issue</a>
     </div>

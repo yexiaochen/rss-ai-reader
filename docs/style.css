@@ -275,6 +275,15 @@ h1 span {
   line-height: 1.5;
 }
 
+.feature-card a {
+  color: #c084fc;
+  text-underline-offset: 0.2em;
+}
+
+.feature-card a:hover {
+  color: #e879f9;
+}
+
 footer {
   max-width: 1000px;
   margin: 8rem auto 0;
@@ -535,3 +544,158 @@ footer a:hover {
   background: rgba(239, 68, 68, 0.8);
 }
 
+/* ==========================================================================
+   Policy / Legal Pages
+   ========================================================================== */
+.policy {
+  max-width: 900px;
+  margin: 1rem auto 0;
+  padding: 0 2rem;
+}
+
+.policy h1 {
+  font-size: 2.25rem;
+  line-height: 1.25;
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+}
+
+.policy h2 {
+  font-size: 1.5rem;
+  line-height: 1.35;
+  margin: 2.75rem 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.policy h3 {
+  font-size: 1.15rem;
+  line-height: 1.4;
+  margin: 2rem 0 0.75rem;
+}
+
+.policy p,
+.policy li {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.policy p {
+  margin: 0.8rem 0;
+}
+
+.policy ul,
+.policy ol {
+  margin: 0.8rem 0 1rem 1.35rem;
+}
+
+.policy li {
+  margin: 0.45rem 0;
+}
+
+.policy strong {
+  color: var(--text-primary);
+}
+
+.policy a {
+  color: #c084fc;
+  text-underline-offset: 0.2em;
+}
+
+.policy a:hover {
+  color: #e879f9;
+}
+
+.policy code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  color: #e9d5ff;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  overflow-wrap: anywhere;
+}
+
+.policy hr {
+  border: 0;
+  border-top: 1px solid var(--card-border);
+  margin: 2.5rem 0 1.25rem;
+}
+
+.policy .policy-meta {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.policy .policy-meta strong {
+  color: var(--text-secondary);
+}
+
+.policy .table-wrap {
+  margin: 1.1rem 0 1.6rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  background: var(--card-bg);
+}
+
+.policy table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+.policy th,
+.policy td {
+  border-right: 1px solid var(--card-border);
+  border-bottom: 1px solid var(--card-border);
+  padding: 0.7rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+  color: var(--text-secondary);
+}
+
+.policy th:last-child,
+.policy td:last-child {
+  border-right: 0;
+}
+
+.policy tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.policy th {
+  color: var(--text-primary);
+  font-weight: 600;
+  background: rgba(139, 92, 246, 0.12);
+  white-space: nowrap;
+}
+
+.policy tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.policy td strong {
+  color: var(--text-primary);
+}
+
+@media (max-width: 640px) {
+  .policy {
+    padding: 0 1.25rem;
+  }
+  .policy h1 {
+    font-size: 1.75rem;
+  }
+  .policy h2 {
+    font-size: 1.25rem;
+  }
+  .policy table {
+    min-width: 600px;
+  }
+}

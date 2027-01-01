@@ -7,6 +7,8 @@ assignees: ''
 
 ---
 
+> **Before posting:** Issues are public. Remove API keys, license keys, email addresses, private page or chat content and sensitive URLs.
+
 **1. Describe the bug**
 A clear and concise description of what the bug is and what you expected to happen.
 

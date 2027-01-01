@@ -58,7 +58,7 @@
         <summary>如何安装或升级</summary>
         <p>下载 <code>chrome-mv3-prod.zip</code>。打开 <code>chrome://extensions</code>，启用<strong>开发者模式</strong>。</p>
         <p><strong>首次安装</strong>　解压到可以长期保留的文件夹。点击<strong>加载已解压的扩展程序</strong>，选择包含 <code>manifest.json</code> 的文件夹。</p>
-        <p><strong>升级前</strong>　<a href="https://github.com/yexiaochen/rss-ai-reader/blob/main/README.zh-CN.md#备份与恢复">先保存并校验离线备份</a>。OPML 只保存订阅。保留原 Chrome 个人资料、扩展 ID 和安装目录，将完整新版解压到原目录，在原卡片点击<strong>重新加载</strong>。请勿卸载或清除数据。</p>
+        <p><strong>升级前</strong>　按<a href="https://github.com/yexiaochen/rss-ai-reader/blob/main/README.zh-CN.md#备份与恢复">安装与升级指南</a>启用恢复清单，再保存并校验离线备份。OPML 只保存订阅。保留原 Chrome 个人资料、扩展 ID 和安装目录；备份校验通过后，再将完整新版解压到原目录，在原卡片点击<strong>重新加载</strong>。请勿卸载或清除数据。</p>
         <p>升级出错时，先另存新数据。v12 数据库请用兼容 v12 的修复版。旧备份不含后续变更，只能恢复到全新个人资料。</p>
       </details>
     </section>
@@ -93,7 +93,7 @@
               <img src="../assets/slide-5.jpg" alt="浏览文章" loading="lazy">
               <div class="carousel-caption">
                 <span class="badge">浏览文章</span>
-                <h4>中文界面配置 AI 后，可自动翻译非中文文章标题。</h4>
+                <h4>中文界面配置 AI 后，会自动翻译新增的非中文文章标题。</h4>
               </div>
             </div>
             <!-- Slide 1 -->
@@ -293,7 +293,7 @@
         <div class="feature-card">
           <div class="icon-wrapper">🌐</div>
           <h3>中英文界面与标题翻译</h3>
-          <p>界面支持简体中文和英文。使用中文界面并配置 AI 模型后，后台可将新文章的非中文标题译成简体中文。</p>
+          <p>界面支持简体中文和英文。使用中文界面并配置 AI 模型后，后台会自动将新增文章的非中文标题译成简体中文（无单独开关；切换英文界面或清除 AI 配置即可停止）。</p>
         </div>
 
         <div class="feature-card">
@@ -305,7 +305,7 @@
         <div class="feature-card">
           <div class="icon-wrapper">💬</div>
           <h3>追问与切换话题</h3>
-          <p>引用回答继续追问，也可开启推荐追问并换一批。清空上下文会保留可见消息。想另起话题可新建对话，想脱离网页可切到纯聊天。</p>
+          <p>引用回答继续追问；推荐追问在页面模式下回答后自动生成，默认开启，可在设置关闭或换一批。清空上下文会保留可见消息。想另起话题可新建对话，想脱离网页可切到纯聊天。</p>
         </div>
 
         <div class="feature-card">
@@ -341,13 +341,13 @@
         <div class="feature-card">
           <div class="icon-wrapper">🔒</div>
           <h3>本地存储与联网请求</h3>
-          <p>订阅、文章和会话保存在本机。刷新会访问订阅源，AI 功能会向所选服务发送相关内容，联网搜索还会向外部服务发送查询。</p>
+          <p>订阅、文章和会话保存在本机。刷新会访问订阅源；AI 功能会向所选服务发送相关内容（包括自动标题翻译与页面模式下的推荐追问）；联网搜索会向外部服务发送查询；网页对话权限校验会向许可服务发送设备特征哈希与许可证哈希（未激活时为空）。完整接收方、保留与删除说明见<a href="./privacy/">隐私政策</a>。</p>
         </div>
 
         <div class="feature-card">
           <div class="icon-wrapper">🔑</div>
           <h3>网页对话权限</h3>
-          <p>用开发者模式加载解压后的正式版也要验证网页对话权限。请先配置 AI 接口，限免期间无需激活，其他时间请在设置中激活许可证。授权服务不可用时，只有已验证且未过期的授权可继续用于网页对话。没有网页权限时仍可用已配置的 AI 接口进行纯聊天。</p>
+          <p>用开发者模式加载解压后的正式版也要验证网页对话权限。请先配置 AI 接口；限免期间无需激活，其他情况可在设置中填入你已获得的许可证密钥激活。打开侧栏且本地没有有效访问缓存时，扩展会自动向许可服务校验，发送设备特征哈希与许可证哈希（未激活时为空）；许可服务不可用时，只有已验证且未过期的授权可继续用于网页对话。没有网页权限时仍可用已配置的 AI 接口进行纯聊天。</p>
         </div>
       </div>
     </section>
@@ -356,6 +356,7 @@
   <footer>
     <div>© 2026 RSS AI Reader. 基于 Plasmo & React 19 框架构建。</div>
     <div>
+      <a href="./privacy/" style="margin-right: 1.5rem;">隐私政策</a>
       <a href="https://github.com/yexiaochen/rss-ai-reader/blob/main/README.zh-CN.md#快速开始" style="margin-right: 1.5rem;">安装与升级指南</a>
       <a href="https://github.com/yexiaochen/rss-ai-reader/issues">提交问题反馈</a>
     </div>

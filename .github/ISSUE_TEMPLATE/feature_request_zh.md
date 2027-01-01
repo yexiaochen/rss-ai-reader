@@ -7,6 +7,8 @@ assignees: ''
 
 ---
 
+> **提交前请留意：** Issue 为公开页面。请隐去 API Key、许可证密钥、邮箱地址、私密的页面/对话内容及敏感 URL。
+
 **1. 您希望解决什么痛点？(Is your feature request related to a problem?)**
 请清晰地描述目前的体验问题，例如：“在执行某操作时觉得很繁琐...”
 
