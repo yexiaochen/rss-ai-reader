@@ -17,17 +17,19 @@ RSS AI Reader is a browser side-panel extension developed and published by yexia
 
 ## Which 2.2.0 build do you have?
 
-**Website ZIP.** The public download has no data-sharing prompt, consent record, withdrawal control or feed refresh switch. The automatic requests in sections 2.1–2.4 can run whenever their feature conditions are met, without a separate consent step.
+**Website ZIP.** The public download has no data-sharing prompt, consent record, withdrawal control or feed refresh switch. The automatic requests in sections 2.1–2.4 can run whenever their feature conditions are met, without a separate consent step. Deactivation does not stop feed refresh or all automatic AI calls. To stop scheduled feed requests, remove all subscriptions or disable or uninstall the extension.
 
 **Store build.** Look for Data Sharing & AI Features Notice in Settings. After installation or an update, the choice resets and cached page access is cleared. On first opening the side panel, the bilingual notice links to both policies and requires you to agree to enable AI and licensing or decline for RSS only. There is no dismiss button.
 
 **Before consent, after declining or after withdrawal**, the store build blocks AI requests (including automatic calls, testing, model lists and diagram repair), search and webpage tools, activation and license checks. Only a separately confirmed deactivation is allowed (section 2.4). With consent and AI configured, plain chat works without page access. Page-context features also require a valid activation or a server-granted promotion.
 
-**Change your choice** in Settings → Data Sharing & AI Features Notice. Declining or withdrawing cancels or invalidates pending AI, tool and license tasks. Late results are discarded without retry. Agreeing again starts a new session and does not resume old tasks. Data already sent cannot be recalled. Saved articles, chats and AI settings remain.
+**Change your choice** in Settings → Data Sharing & AI Features Notice. Withdrawal clears cached access and interrupts chats, suggested follow-ups, automatic title translation and access checks. Manual requests already sent, such as connection tests, model lists or diagram repairs, may finish. Data already sent cannot be recalled. Agreeing again starts a new session without resuming cancelled tasks. Declining or withdrawing keeps local feeds, articles, chats, AI settings including your API key, license key and activation record.
 
 **Local record.** The store build keeps your choice, consent version (`2.2.0-2027-01-02`, policy `2027-01-02`), time and random session ID in `chrome.storage.local` under `privacyConsent`. This record stays on your device until replaced or reset. Clearing extension data or uninstalling removes it. A missing, unreadable, invalid or outdated record counts as undecided. If the consent version changes, the notice appears again when you open the side panel. Each change clears cached access.
 
-**Feed refresh is independent of consent.** Both builds contact subscribed hosts directly every 15 minutes by default, even in RSS-only mode. In the store build, Settings → Feed refresh stops or restarts scheduled requests. Reading, managing feeds and manual refresh remain available. Sending titles to AI is a separate step (section 2.3).
+**Feed refresh is independent of consent.** Both builds contact subscribed hosts directly about one minute after scheduling and then every 15 minutes by default. In the store build, refresh follows the saved setting even before you choose, after you decline or after you withdraw. A missing or unreadable switch value is treated as on.
+
+In the store build, open Settings. If Copilot Only hides Feed refresh, select Both under Module Display Settings. Under Feed refresh, change Automatic feed refresh and click Save Config to apply it. Turning it off stops only scheduled refreshes. You can still refresh manually. Sending titles to AI is a separate step (section 2.3).
 
 ## Limited Use disclosure
 
@@ -142,7 +144,7 @@ When you ask about the page that is already open in your browser, the extension'
 
 ### 2.7 Fees
 
-We do not sell license keys. The extension has no in-app purchases, subscription billing or payment processing. We charge no AI usage or access-check fee. Manual AI requests, automatic title translation and suggested follow-ups use your provider’s quota or tokens and may incur charges from that provider.
+The extension is currently free. We do not sell license keys. The extension has no in-app purchases, subscription billing or payment processing. We charge no AI usage or access-check fee. Manual AI requests, automatic title translation and suggested follow-ups use your provider’s quota or tokens and may incur charges from that provider.
 
 ### 2.8 Links in the extension
 
